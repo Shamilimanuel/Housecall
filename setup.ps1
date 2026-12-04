@@ -42,7 +42,7 @@ $ErrorActionPreference = 'Stop'
 # Which build this is: build.ps1 puts a fingerprint of the code here, and
 # writes the same one to version.txt. A copy run from a USB stick compares
 # the two and says when it is out of date. 'dev' = straight from src\.
-$HcBuild = 'a191ae058ceb'
+$HcBuild = '2d235884562b'
 
 <#
     All of Housecall's code is kept as text in $HcSource and run from there.
@@ -757,6 +757,10 @@ $script:Strings = @{
 
         # ---- E: check lines
         'upd.windows10'       = 'This PC runs Windows 10, which gets no security updates since 14 October 2025'
+        'upd.windows10Esu'    = 'Windows 10: the regular updates stopped; with the free ESU programme it still gets security updates until {0}'
+        'upd.esuEnrolled'     = 'According to Windows this PC is enrolled for those extra updates (ESU)'
+        'upd.esuNotEnrolled'  = 'Windows reports no ESU enrolment: enrolling is possible until {0}'
+        'upd.esuUnknown'      = 'Housecall could not see whether this PC is enrolled for ESU'
         'upd.serviceDisabled' = 'The Windows Update service is switched off'
         'upd.serviceOk'       = 'The Windows Update service is available'
         'upd.paused'          = 'Updates are paused until {0}'
@@ -789,8 +793,10 @@ $script:Strings = @{
         'sd.fastStartup'      = 'Fast startup is on: Shut down does not fully switch Windows off'
 
         # ---- E: findings, and what to do about each
-        'finding.windows10'             = 'This PC still runs Windows 10, which gets no security updates since 14 October 2025.'
+        'finding.windows10'             = 'This PC still runs Windows 10, which gets no security updates since {0}.'
         'advice.windows10'              = 'Upgrade to Windows 11 if the PC can (the PC Health Check app says so), or plan a new PC. That is a job for the technician.'
+        'finding.windows10Esu'          = 'This PC runs Windows 10. It gets security updates until {0}, as long as it is enrolled for ESU.'
+        'advice.windows10Esu'           = 'Check in Windows Update that the PC is enrolled for the extra security updates (ESU; free with a Microsoft account that syncs its settings). Before that date, move to Windows 11 or plan a new PC.'
         'finding.updateServiceDisabled' = 'The Windows Update service is switched off, so no updates can install.'
         'advice.updateServiceDisabled'  = 'Housecall can switch it back on below (needs admin, can be undone). Ask the client whether someone switched it off on purpose.'
         'finding.updateSpace'           = 'There is too little space for updates ({0} GB free).'
@@ -835,7 +841,8 @@ $script:Strings = @{
         'fix.disableFastStartup.done'    = 'Switched fast startup off'
 
         # ---- E: step-by-step guides
-        'steps.windows10'             = 'Open the PC Health Check app (or download it from Microsoft) and click Check now under Windows 11. | Compatible? Settings > Update & Security > Windows Update offers the upgrade. Back up the client''s files first. | Not compatible? Discuss a new PC, or Microsoft''s paid Extended Security Updates. | Until then: keep the browser and antivirus up to date, and run F3 now and then.'
+        'steps.windows10'             = 'Open the PC Health Check app (or download it from Microsoft) and click Check now under Windows 11. | Compatible? Settings > Update & Security > Windows Update offers the upgrade. Back up the client''s files first. | Not compatible? Discuss a new PC. | Until then: keep the browser and antivirus up to date, and run F3 now and then.'
+        'steps.windows10Esu'          = 'Open Settings > Update & Security > Windows Update. | Look for Enrol now (Extended Security Updates). Already enrolled? It says so on that page. | Enrol with the client''s Microsoft account (free when Windows syncs its settings). | Then run PC Health Check: can this PC move to Windows 11 for free? If not, plan a new PC before the end date.'
         'steps.updateServiceDisabled' = 'Choose the fix above to switch it back on (needs admin), or do it by hand. | Type Services in Start and open it. | Find Windows Update, double-click it, set Startup type to Manual, click Start, then OK. | Open Settings > Windows Update and click Check for updates.'
         'steps.updateSpace'           = 'Choose D4 to free up space with Housecall. | Updates need at least 10 GB free, big feature updates more. | Then open Settings > Windows Update and click Check for updates.'
         'steps.updatesPaused'         = 'Choose the fix above to resume updates (needs admin), or do it by hand. | Open Settings (Windows key + I) > Windows Update. | Click Resume updates, then Check for updates.'
@@ -1090,7 +1097,7 @@ $script:Strings = @{
         'advice.win11Space'        = 'Make room first: D4 shows what takes the space.'
         'steps.win11Space'         = 'Choose D4 to see what takes the space. | Empty the Recycle Bin and clear the temporary files there. | Move big videos and photos to a USB drive. | Run E4 again.'
         'finding.win11NotPossible' = 'This PC cannot run Windows 11: {0}.'
-        'advice.win11NotPossible'  = 'After 13 October 2026 Windows 10 gets no security updates. For banking and email a newer PC is then the safe choice. Getting around the requirements is possible, but Microsoft does not support it: not for clients.'
+        'advice.win11NotPossible'  = 'After 12 October 2027 (the end of ESU) Windows 10 gets no security updates. For banking and email a newer PC is then the safe choice. Getting around the requirements is possible, but Microsoft does not support it: not for clients.'
         'steps.win11NotPossible'   = 'Explain it calmly: the PC keeps working, but gets no security updates. | Advise a newer PC for banking and email; this one can stay for simple things. | Until then: keep the virus scanner on. | Offer to set up the new PC and move the files over (a separate job).'
         'finding.win11Already'     = 'This PC already has Windows 11.'
         'advice.win11Already'      = 'Nothing to do for the upgrade. E1 checks whether Windows 11 itself is up to date.'
@@ -3116,6 +3123,10 @@ $script:Strings = @{
 
         # ---- E: check lines
         'upd.windows10'       = 'Deze pc draait Windows 10, dat sinds 14 oktober 2025 geen beveiligingsupdates meer krijgt'
+        'upd.windows10Esu'    = 'Windows 10: de gewone updates zijn gestopt. Met het gratis ESU-programma komen er nog beveiligingsupdates tot {0}'
+        'upd.esuEnrolled'     = 'Volgens Windows is deze pc ingeschreven voor die extra updates (ESU)'
+        'upd.esuNotEnrolled'  = 'Windows meldt geen inschrijving voor ESU: inschrijven kan nog tot {0}'
+        'upd.esuUnknown'      = 'Of deze pc is ingeschreven voor ESU, kon Housecall niet zien'
         'upd.serviceDisabled' = 'De Windows Update-service is uitgeschakeld'
         'upd.serviceOk'       = 'De Windows Update-service is beschikbaar'
         'upd.paused'          = 'Updates zijn gepauzeerd tot {0}'
@@ -3148,8 +3159,10 @@ $script:Strings = @{
         'sd.fastStartup'      = 'Snel opstarten staat aan: Afsluiten zet Windows niet helemaal uit'
 
         # ---- E: findings, and what to do about each
-        'finding.windows10'             = 'Deze pc draait nog Windows 10, dat sinds 14 oktober 2025 geen beveiligingsupdates meer krijgt.'
+        'finding.windows10'             = 'Deze pc draait nog Windows 10, dat sinds {0} geen beveiligingsupdates meer krijgt.'
         'advice.windows10'              = 'Upgrade naar Windows 11 als de pc dat kan (de app PC-statuscontrole zegt het), of plan een nieuwe pc. Dat is een klus voor de monteur.'
+        'finding.windows10Esu'          = 'Deze pc draait Windows 10. Hij krijgt beveiligingsupdates tot {0}, zolang hij is ingeschreven voor ESU.'
+        'advice.windows10Esu'           = 'Kijk in Windows Update of de pc is ingeschreven voor de extra beveiligingsupdates (ESU). Dat is gratis met een Microsoft-account dat de instellingen synchroniseert. Stap voor die datum over op Windows 11 of plan een nieuwe pc.'
         'finding.updateServiceDisabled' = ('De Windows Update-service is uitgeschakeld, dus er kunnen geen updates worden ge' + [char]0xEF + 'nstalleerd.')
         'advice.updateServiceDisabled'  = 'Housecall kan hem hieronder weer inschakelen (beheerder nodig, kan worden teruggedraaid). Vraag of iemand hem bewust heeft uitgezet.'
         'finding.updateSpace'           = 'Er is te weinig ruimte voor updates ({0} GB vrij).'
@@ -3194,7 +3207,8 @@ $script:Strings = @{
         'fix.disableFastStartup.done'    = 'Snel opstarten uitgezet'
 
         # ---- E: step-by-step guides
-        'steps.windows10'             = 'Open de app PC-statuscontrole (of download hem bij Microsoft) en klik bij Windows 11 op Nu controleren. | Geschikt? Instellingen > Bijwerken en beveiliging > Windows Update biedt de upgrade aan. Maak eerst een back-up van de bestanden van de klant. | Niet geschikt? Bespreek een nieuwe pc, of de betaalde Extended Security Updates van Microsoft. | Tot die tijd: houd de browser en virusscanner bijgewerkt, en kies af en toe F3.'
+        'steps.windows10'             = 'Open de app PC-statuscontrole (of download hem bij Microsoft) en klik bij Windows 11 op Nu controleren. | Geschikt? Instellingen > Bijwerken en beveiliging > Windows Update biedt de upgrade aan. Maak eerst een back-up van de bestanden van de klant. | Niet geschikt? Bespreek een nieuwe pc. | Tot die tijd: houd de browser en virusscanner bijgewerkt, en kies af en toe F3.'
+        'steps.windows10Esu'          = 'Open Instellingen > Bijwerken en beveiliging > Windows Update. | Zoek Nu inschrijven (Extended Security Updates). Al ingeschreven? Dat staat dan op die pagina. | Schrijf in met het Microsoft-account van de klant (gratis als Windows de instellingen synchroniseert). | Kijk daarna met PC-statuscontrole of deze pc gratis naar Windows 11 kan. Zo niet: plan een nieuwe pc voor de einddatum.'
         'steps.updateServiceDisabled' = 'Kies hierboven de oplossing om hem weer in te schakelen (beheerder nodig), of doe het met de hand. | Typ Services in Start en open het. | Zoek Windows Update, dubbelklik erop, zet Opstarttype op Handmatig, klik op Starten en daarna op OK. | Open Instellingen > Windows Update en klik op Naar updates zoeken.'
         'steps.updateSpace'           = 'Kies D4 om met Housecall ruimte vrij te maken. | Updates hebben minstens 10 GB vrij nodig, grote functie-updates meer. | Open daarna Instellingen > Windows Update en klik op Naar updates zoeken.'
         'steps.updatesPaused'         = 'Kies hierboven de oplossing om updates te hervatten (beheerder nodig), of doe het met de hand. | Open Instellingen (Windows-toets + I) > Windows Update. | Klik op Updates hervatten, en dan op Naar updates zoeken.'
@@ -3449,7 +3463,7 @@ $script:Strings = @{
         'advice.win11Space'        = 'Maak eerst ruimte: D4 laat zien wat de ruimte inneemt.'
         'steps.win11Space'         = 'Kies D4 om te zien wat de ruimte inneemt. | Leeg daar de prullenbak en ruim de tijdelijke bestanden op. | Zet grote video''s en foto''s op een USB-stick. | Voer E4 opnieuw uit.'
         'finding.win11NotPossible' = 'Deze pc kan geen Windows 11 draaien: {0}.'
-        'advice.win11NotPossible'  = 'Na 13 oktober 2026 krijgt Windows 10 geen beveiligingsupdates meer. Voor bankzaken en e-mail is een nieuwere pc dan de veilige keuze. De eisen omzeilen kan, maar Microsoft ondersteunt dat niet: niet voor klanten.'
+        'advice.win11NotPossible'  = 'Na 12 oktober 2027 (het einde van ESU) krijgt Windows 10 geen beveiligingsupdates meer. Voor bankzaken en e-mail is een nieuwere pc dan de veilige keuze. De eisen omzeilen kan, maar Microsoft ondersteunt dat niet: niet voor klanten.'
         'steps.win11NotPossible'   = 'Leg het rustig uit: de pc blijft werken, maar krijgt geen beveiligingsupdates meer. | Adviseer een nieuwere pc voor bankzaken en e-mail; deze kan blijven voor eenvoudige dingen. | Tot die tijd: laat de virusscanner aan. | Bied aan om de nieuwe pc in te richten en de bestanden over te zetten (een aparte klus).'
         'finding.win11Already'     = 'Op deze pc staat al Windows 11.'
         'advice.win11Already'      = 'Voor de upgrade hoeft niets te gebeuren. E1 controleert of Windows 11 zelf bijgewerkt is.'
@@ -7995,6 +8009,7 @@ function Get-HcUpdateFacts {
         RebootPending   = Test-HcRebootPending
         PausedUntil     = $pausedUntil
         Windows10       = ([Environment]::OSVersion.Version.Build -lt 22000)
+        EsuStatus       = $(if ([Environment]::OSVersion.Version.Build -lt 22000) { Get-HcEsuStatus } else { $null })
         Disk            = Get-HcSystemDisk
     }
 }
@@ -8069,6 +8084,17 @@ function Get-HcShutdownFacts {
 
 # ------------------------------------------------------------------ verdict --
 
+# Whether Windows says this Windows 10 PC is enrolled in ESU: ok, a warning
+# with the last day to enrol, or "could not see" (E1 and E4).
+function Add-HcEsuLine {
+    param($Report, [string]$Status, [string]$EsuText)
+    switch ($Status) {
+        'enrolled'    { Add-HcLine $Report ok (T 'upd.esuEnrolled') }
+        'notEnrolled' { Add-HcLine $Report warn (T 'upd.esuNotEnrolled' $EsuText) }
+        default       { Add-HcLine $Report skipped (T 'upd.esuUnknown') }
+    }
+}
+
 # E1.
 function Test-HcUpdates {
     param([pscustomobject]$Facts)
@@ -8076,8 +8102,21 @@ function Test-HcUpdates {
     $found = @{}
 
     if ($Facts.Windows10) {
-        Add-HcLine $r problem (T 'upd.windows10')
-        $found['windows10'] = @()
+        # Until ESU ends (12 Oct 2027) Windows 10 still gets security updates
+        # when it is enrolled; only after that is it a problem (fixed 4 Dec:
+        # every Windows 10 PC was called a problem since Oct 2025).
+        $culture = [Globalization.CultureInfo]::GetCultureInfo($(if ($script:Lang -eq 'nl') { 'nl-NL' } else { 'en-US' }))
+        $esu = [datetime]::Parse($script:Windows10EsuEnd, [Globalization.CultureInfo]::InvariantCulture)
+        $esuText = $esu.ToString('d MMMM yyyy', $culture)
+        $today = if ($Facts.Now) { $Facts.Now } else { Get-Date }
+        if ($today -lt $esu) {
+            Add-HcLine $r warn (T 'upd.windows10Esu' $esuText)
+            Add-HcEsuLine $r $Facts.EsuStatus $esuText
+            $found['windows10Esu'] = @($esuText)
+        } else {
+            Add-HcLine $r problem (T 'w11.esuEnded' $esuText)
+            $found['windows10'] = @($esuText)
+        }
     }
     if ($Facts.ServiceDisabled) {
         Add-HcLine $r problem (T 'upd.serviceDisabled')
@@ -8122,7 +8161,7 @@ function Test-HcUpdates {
         $found['updateSpace'] = @($Facts.Disk.FreeGB)
     }
 
-    Select-HcFinding $r $found @('updateServiceDisabled', 'windows10', 'updateSpace', 'updatesPaused', 'rebootPending', 'updateFailures', 'updatesStale') 'updatesOk'
+    Select-HcFinding $r $found @('updateServiceDisabled', 'windows10', 'updateSpace', 'updatesPaused', 'rebootPending', 'updateFailures', 'updatesStale', 'windows10Esu') 'updatesOk'
     $r
 }
 
@@ -8732,10 +8771,35 @@ $script:ProblemHandlers['G3'] = 'Invoke-HcG3'
 $script:WindowsSupportEnd = @{
     '11-21H2' = '2023-10-10'; '11-22H2' = '2024-10-08'; '11-23H2' = '2025-11-11'
     '11-24H2' = '2026-10-13'; '11-25H2' = '2027-10-12'
+    # Checked on Microsoft's lifecycle page 4 Dec 2026 (it shows the next morning, 06:59).
+    '11-26H1' = '2028-03-14'; '11-26H2' = '2028-10-09'
 }
 $script:Windows10End = '2025-10-14'
-# Extended Security Updates for home users, one extra year of Windows 10.
-$script:Windows10EsuEnd = '2026-10-13'
+# Extended Security Updates for home users. Microsoft extended it on 25 Jun
+# 2026: "You can enroll in ESU any time until the programme ends on 12
+# October, 2027" (microsoft.com/windows/extended-security-updates, checked
+# 4 Dec 2026). Before that fix Housecall said 13 Oct 2026 (Scout, 4 Dec).
+$script:Windows10EsuEnd = '2027-10-12'
+
+<#
+    Whether this Windows 10 PC is enrolled in ESU, read without admin from
+    the signed-in user's ConsumerESU key: 'enrolled', 'notEnrolled', or
+    $null when Windows does not say. ESUEligibility 3 = DeviceEnrolled,
+    5 = MSAEnrolled (Microsoft Q&A; not yet seen on a real enrolled PC, so
+    the window words it as "volgens Windows").
+#>
+function Get-HcEsuStatus {
+    $v = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Windows\ConsumerESU' -ErrorAction SilentlyContinue).ESUEligibility
+    ConvertTo-HcEsuStatus $v
+}
+
+# Pure: the ConsumerESU number as a status.
+function ConvertTo-HcEsuStatus {
+    param($Value)
+    if ($null -eq $Value -or "$Value" -eq '') { return $null }
+    if ([int]$Value -in @(3, 5)) { return 'enrolled' }
+    'notEnrolled'
+}
 # How far ahead a coming end of updates is worth mentioning.
 $script:SupportSoonDays = 60
 
@@ -8969,6 +9033,7 @@ function Get-HcOverviewFacts {
         SystemFreeGB   = $(if ($volume) { [Math]::Round($volume.FreeSpace / 1GB, 1) } else { 0 })
         HasBattery     = [bool]($battery -and $battery.HasBattery)
         BatteryHealth  = $batteryHealth
+        EsuStatus      = $(if ([int]$os.BuildNumber -lt 22000) { Get-HcEsuStatus } else { $null })
     }
 }
 
@@ -8976,7 +9041,8 @@ function Get-HcOverviewFacts {
 <#
     E4: Windows 10, can this PC move to Windows 11? (6 Oct 2026)
 
-    Windows 10's extra security updates (ESU) stop on 13 October 2026; after
+    Windows 10's extra security updates (ESU) stop on 12 October 2027 (moved
+    from 13 Oct 2026 by Microsoft on 25 Jun 2026; fixed here 4 Dec); after
     that it gets none at all. Microsoft's own requirements, each read here
     without administrator rights:
 
@@ -9035,6 +9101,7 @@ function Get-HcWin11Facts {
         Tpm            = $tpm
         Verdict        = Get-HcWin11Verdict
         Today          = (Get-Date)
+        EsuStatus      = $(if ([int]"$($cv.CurrentBuild)" -lt 22000) { Get-HcEsuStatus } else { $null })
     }
 }
 
@@ -9073,6 +9140,7 @@ function Test-HcWin11 {
     $esuText = $esu.ToString('d MMMM yyyy', [Globalization.CultureInfo]::GetCultureInfo($culture))
     if ($f.Today -lt $esu) {
         Add-HcLine $r warn (T 'w11.esuSoon' $esuText ([int][Math]::Ceiling(($esu - $f.Today).TotalDays)))
+        Add-HcEsuLine $r $f.EsuStatus $esuText
     } else {
         Add-HcLine $r problem (T 'w11.esuEnded' $esuText)
     }
@@ -18907,6 +18975,11 @@ function Update-HcPcPanel {
     } elseif ($support.Major -eq 10) {
         $lines += New-HcLine 'problem' (T 'pc.win10' (Format-HcLongDate $support.End))
         $lines += New-HcLine $(if ($today -lt $support.Esu) { 'warn' } else { 'problem' }) (T 'pc.win10Esu' (Format-HcLongDate $support.Esu))
+        # Whether Windows says it is enrolled in ESU (4 Dec).
+        if ($today -lt $support.Esu) {
+            $esuLine = switch ($f.EsuStatus) { 'enrolled' { @('ok', (T 'upd.esuEnrolled')) } 'notEnrolled' { @('warn', (T 'upd.esuNotEnrolled' (Format-HcLongDate $support.Esu))) } default { @('skipped', (T 'upd.esuUnknown')) } }
+            $lines += New-HcLine $esuLine[0] $esuLine[1]
+        }
         $cpuOk = Test-HcCpuWin11 $f.Cpu
         $lines += New-HcLine $(if ($cpuOk -eq $true) { 'ok' } elseif ($cpuOk -eq $false) { 'problem' } else { 'skipped' }) (T "pc.win11Cpu.$(if ($null -eq $cpuOk) { 'unknown' } else { "$cpuOk".ToLower() })")
     } else {
