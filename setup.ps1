@@ -42,7 +42,7 @@ $ErrorActionPreference = 'Stop'
 # Which build this is: build.ps1 puts a fingerprint of the code here, and
 # writes the same one to version.txt. A copy run from a USB stick compares
 # the two and says when it is out of date. 'dev' = straight from src\.
-$HcBuild = '7a6a6862bd87'
+$HcBuild = '0c73e7b727bc'
 
 <#
     All of Housecall's code is kept as text in $HcSource and run from there.
@@ -1015,7 +1015,7 @@ $script:Strings = @{
         'win.tab.safety'     = 'Safety'
         'win.tab.visit'      = 'Visit'
         'win.tab.pc'         = 'PC overview'
-        'win.tab.ai'         = 'AI help'
+        'win.tab.ai'         = 'Consult'
         'win.tab.phone'      = 'Phone & tablet'
         'win.tab.start'      = 'Start'
         'start.hello.morning'   = 'Good morning, the visit started at {0}'
@@ -1422,8 +1422,8 @@ $script:Strings = @{
         'steps.windowsTipsOff'     = 'Messages from a website (bottom right, with a website name): choose F1. | Messages from a program: Settings > System > Notifications, switch that program off.'
         'win.search.hint'    = 'Search a problem, e.g. printer, no sound, slow (Ctrl+F)'
         'win.search.found'   = '{0} found. Enter opens the first, Esc shows all.'
-        'win.search.none'    = 'Nothing found for "{0}". Try another word, or describe it to the AI help.'
-        'win.search.ai'      = 'Describe it to the AI help'
+        'win.search.none'    = 'Nothing found for "{0}". Try another word, or describe it to Consult.'
+        'win.search.ai'      = 'Describe it to Consult'
         'win.changes.button'    = 'Changes ({0})'
         'win.changes.title'     = 'Changes this visit'
         'win.changes.intro'     = 'Newest first. Undo any one of them, or do it again; nothing happens without a yes.'
@@ -1531,7 +1531,7 @@ $script:Strings = @{
         'win.ai.again'               = 'New question'
         'win.ai.refused'             = 'The AI did not answer this question. Pick a problem under Problemen.'
         'win.ai.noAnswer'            = 'The AI did not come to an answer. Pick a problem under Problemen.'
-        'win.ai.welcome'             = 'How can I help?'
+        'win.ai.welcome'             = 'What is the client''s problem?'
         'win.ai.offlineHint'         = 'No internet: the AI cannot be reached, but Housecall can suggest the nearest problems.'
         'win.ai.new'                 = 'New conversation'
         'win.ai.placeholderFirst'    = 'Describe the problem in the client''s words'
@@ -1539,7 +1539,7 @@ $script:Strings = @{
         'win.ai.known'               = 'What Housecall already knows ({0})'
         'win.ai.knownNone'           = 'Nothing has been checked yet during this visit.'
         'win.ai.knownSend'           = 'Send along to the AI'
-        'win.ai.knownNote'           = 'Only codes, findings and the Windows version; no names or personal details. Goes with the first question of a conversation.'
+        'win.ai.knownNote'           = 'Only codes, findings, the Windows version and the AI''s answers at earlier visits; no names or personal details. Goes with the first question of a conversation.'
         'win.ai.note'                = 'On the note'
         'win.ai.noteOff'             = 'Not on the note'
         'win.ai.effort.medium'       = 'Thinking: normal'
@@ -1583,6 +1583,56 @@ $script:Strings = @{
         'win.ai.notedNow'            = 'The last answer is now on the note and the invoice.'
         'win.ai.earlier'             = 'Earlier on this PC:'
         'win.ai.earlierNone'         = 'No earlier visits found for this PC.'
+        'win.ai.earlierChat'         = '   AI then:'
+        'win.ai.fixAsk'              = 'May Housecall do this: {0}?'
+        'win.ai.fixBusy'             = 'Busy: {0}...'
+        'win.ai.fixChecking'         = 'Done. Checking again...'
+        'win.ai.fixUndoing'          = 'Undoing: {0}...'
+        'win.ai.fixNo'               = 'Not done: {0}'
+        'win.ai.fixAdmin'            = '{0} needs administrator rights, so it goes through Problemen (this chat then ends).'
+        'win.ai.fixPhoneReload'      = 'Done. The phone tab reads the device again.'
+        'win.ai.pickMax'             = 'Three pictures is the most for one conversation. Start a new conversation for another.'
+        'win.ai.fixAdminOpen'        = 'Open under Problemen'
+        'win.ai.fixUndo'             = 'Undo'
+        'win.ai.fixNoUndo'           = 'This fix cannot be undone.'
+        'win.ai.fixProofOk'          = 'Checked again: it is all right now.'
+        'win.ai.fixProofNot'         = 'Checked again, still seen: {0}'
+        'win.ai.fixProofNone'        = 'The check afterwards could not run. Look under Problemen.'
+        'win.ai.undoBlocked'         = 'Undo the later change to the same thing first (in the history).'
+        'win.ai.keep'                = 'Keep with the visit'
+        'win.ai.keepOff'             = 'Do not keep'
+        'win.ai.pick'                = 'Error window'
+        'win.ai.pictureReady'        = 'Picture goes along'
+        'win.ai.pickTitle'           = 'Which window shows the message?'
+        'win.ai.pickNone'            = 'No open windows found. Open the message again, then press Error window.'
+        'win.ai.pickClose'           = 'Close'
+        'win.ai.pickCheck'           = 'Check first: {0}'
+        'win.ai.pickPrivacy'         = 'Only this window goes to the AI, with your next message. Housecall keeps it nowhere. Is there anything personal in it? Then do not send it.'
+        'win.ai.pickSend'            = 'Send along'
+        'win.ai.pickAgain'           = 'Pick another'
+        'win.ai.pickFailed'          = 'No picture could be taken of that window. Is it minimised? Open it and try again.'
+        'win.ai.pictureSent'         = 'Picture of: {0}'
+        'win.ai.pictureAsk'          = 'What does this message mean, and what helps?'
+        'win.ai.costVisit'           = 'AI cost this visit: {0}'
+        'win.ai.cost'                = 'AI cost this visit: {0}. This month: {1}'
+        'win.ai.escStop'             = 'esc to stop'
+        'win.ai.via'                 = 'Claude via Housecall'
+        'win.ai.brand'               = 'Housecall Consult'
+        'win.ai.checkWord'           = 'Check'
+        'win.ai.foldOut'             = '... +{0} more lines (click to open)'
+        'win.ai.foldIn'              = 'fold in'
+        'win.ai.fixAskTitle'         = 'May Housecall do this?'
+        'win.ai.askHint'             = 'Enter to choose, arrow keys or 1-{0}'
+        'win.ai.nothingChanged'      = 'Nothing was changed.'
+        'win.ai.viewInProblems'      = 'View under Problemen'
+        'win.ai.kept'                = 'kept with this visit'
+        'win.ai.pictureTag'          = 'Image #{0}: {1}'
+        'win.ai.pictureDrop'         = 'Do not send this picture'
+        'win.ai.pickAdd'             = 'Add an error window'
+        'win.ai.effortTitle'         = 'Thinking'
+        'win.ai.effortDesc.medium'   = 'A normal answer'
+        'win.ai.effortDesc.high'     = 'Thinks longer, costs a little more'
+        'win.ai.effortDesc.low'      = 'Short and quick, costs less'
         'win.ai.effortNext.high'     = 'For the next question the AI thinks longer.'
         'win.ai.effortNext.low'      = 'The next question gets a quick answer.'
         'win.ai.langNow.en'          = 'From now on the AI answers in English.'
@@ -3324,7 +3374,7 @@ $script:Strings = @{
         'win.tab.safety'     = 'Veiligheid'
         'win.tab.visit'      = 'Bezoek'
         'win.tab.pc'         = 'Pc-overzicht'
-        'win.tab.ai'         = 'AI-hulp'
+        'win.tab.ai'         = 'Consult'
         'win.tab.phone'      = 'Telefoon & tablet'
         'win.tab.start'      = 'Start'
         'start.hello.morning'   = 'Goedemorgen, het bezoek is gestart om {0}'
@@ -3731,8 +3781,8 @@ $script:Strings = @{
         'steps.windowsTipsOff'     = 'Meldingen van een website (rechtsonder, met een websitenaam): kies F1. | Meldingen van een programma: Instellingen > Systeem > Meldingen, zet dat programma uit.'
         'win.search.hint'    = 'Zoek een probleem, bijv. printer, geen geluid, traag (Ctrl+F)'
         'win.search.found'   = '{0} gevonden. Enter opent de eerste, Esc toont alles.'
-        'win.search.none'    = 'Niets gevonden voor "{0}". Probeer een ander woord, of beschrijf het aan de AI-hulp.'
-        'win.search.ai'      = 'Beschrijf het aan de AI-hulp'
+        'win.search.none'    = 'Niets gevonden voor "{0}". Probeer een ander woord, of beschrijf het aan Consult.'
+        'win.search.ai'      = 'Beschrijf het aan Consult'
         'win.changes.button'    = 'Wijzigingen ({0})'
         'win.changes.title'     = 'Wijzigingen dit bezoek'
         'win.changes.intro'     = 'Nieuwste eerst. Draai er een terug of doe hem opnieuw; er gebeurt niets zonder uw ja.'
@@ -3840,7 +3890,7 @@ $script:Strings = @{
         'win.ai.again'               = 'Nieuwe vraag'
         'win.ai.refused'             = 'De AI heeft deze vraag niet beantwoord. Kies een probleem onder Problemen.'
         'win.ai.noAnswer'            = 'De AI kwam niet tot een antwoord. Kies een probleem onder Problemen.'
-        'win.ai.welcome'             = 'Waar kan ik mee helpen?'
+        'win.ai.welcome'             = 'Waar heeft de klant last van?'
         'win.ai.offlineHint'         = 'Geen internet: de AI is niet bereikbaar, maar Housecall kan de problemen voorstellen die het best passen.'
         'win.ai.new'                 = 'Nieuw gesprek'
         'win.ai.placeholderFirst'    = 'Beschrijf het probleem in de woorden van de klant'
@@ -3848,7 +3898,7 @@ $script:Strings = @{
         'win.ai.known'               = 'Wat Housecall al weet ({0})'
         'win.ai.knownNone'           = 'Tijdens dit bezoek is nog niets gecontroleerd.'
         'win.ai.knownSend'           = 'Meesturen naar de AI'
-        'win.ai.knownNote'           = 'Alleen codes, uitkomsten en de Windows-versie; geen namen of persoonlijke gegevens. Gaat mee met de eerste vraag van een gesprek.'
+        'win.ai.knownNote'           = 'Alleen codes, uitkomsten, de Windows-versie en wat de AI bij eerdere bezoeken antwoordde; geen namen of persoonlijke gegevens. Gaat mee met de eerste vraag van een gesprek.'
         'win.ai.note'                = 'Op het briefje'
         'win.ai.noteOff'             = 'Niet op het briefje'
         'win.ai.effort.medium'       = 'Denken: normaal'
@@ -3892,6 +3942,56 @@ $script:Strings = @{
         'win.ai.notedNow'            = 'Het laatste antwoord staat nu op het briefje en de factuur.'
         'win.ai.earlier'             = 'Eerder bij deze pc:'
         'win.ai.earlierNone'         = 'Geen eerdere bezoeken gevonden bij deze pc.'
+        'win.ai.earlierChat'         = '   AI toen:'
+        'win.ai.fixAsk'              = 'Mag Housecall dit doen: {0}?'
+        'win.ai.fixBusy'             = 'Bezig: {0}...'
+        'win.ai.fixChecking'         = 'Gedaan. Opnieuw controleren...'
+        'win.ai.fixUndoing'          = 'Terugdraaien: {0}...'
+        'win.ai.fixNo'               = 'Niet gedaan: {0}'
+        'win.ai.fixAdmin'            = 'Voor {0} zijn beheerdersrechten nodig. Dat gaat via Problemen (dit gesprek stopt dan).'
+        'win.ai.fixPhoneReload'      = 'Gedaan. Het telefoontabblad leest het apparaat opnieuw.'
+        'win.ai.pickMax'             = 'Drie afbeeldingen is het maximum voor een gesprek. Begin een nieuw gesprek voor nog een.'
+        'win.ai.fixAdminOpen'        = 'Openen onder Problemen'
+        'win.ai.fixUndo'             = 'Terugdraaien'
+        'win.ai.fixNoUndo'           = 'Deze oplossing kan niet worden teruggedraaid.'
+        'win.ai.fixProofOk'          = 'Opnieuw gecontroleerd: nu is het in orde.'
+        'win.ai.fixProofNot'         = 'Opnieuw gecontroleerd, nog steeds te zien: {0}'
+        'win.ai.fixProofNone'        = 'De controle daarna kon niet draaien. Kijk onder Problemen.'
+        'win.ai.undoBlocked'         = 'Draai eerst de latere wijziging aan hetzelfde terug (in de geschiedenis).'
+        'win.ai.keep'                = 'Bewaren bij bezoek'
+        'win.ai.keepOff'             = 'Niet bewaren'
+        'win.ai.pick'                = 'Foutvenster'
+        'win.ai.pictureReady'        = 'Afbeelding gaat mee'
+        'win.ai.pickTitle'           = 'In welk venster staat de melding?'
+        'win.ai.pickNone'            = 'Geen open vensters gevonden. Open de melding opnieuw en kies dan Foutvenster.'
+        'win.ai.pickClose'           = 'Sluiten'
+        'win.ai.pickCheck'           = 'Kijk eerst: {0}'
+        'win.ai.pickPrivacy'         = 'Alleen dit venster gaat naar de AI, met uw volgende bericht. Housecall bewaart het nergens. Staat er iets persoonlijks in? Stuur het dan niet mee.'
+        'win.ai.pickSend'            = 'Meesturen'
+        'win.ai.pickAgain'           = 'Ander venster'
+        'win.ai.pickFailed'          = 'Van dat venster kon geen afbeelding worden gemaakt. Is het geminimaliseerd? Open het en probeer het opnieuw.'
+        'win.ai.pictureSent'         = 'Afbeelding van: {0}'
+        'win.ai.pictureAsk'          = 'Wat betekent deze melding en wat helpt?'
+        'win.ai.costVisit'           = 'AI-kosten dit bezoek: {0}'
+        'win.ai.cost'                = 'AI-kosten dit bezoek: {0}. Deze maand: {1}'
+        'win.ai.escStop'             = 'esc om te stoppen'
+        'win.ai.via'                 = 'Claude via Housecall'
+        'win.ai.brand'               = 'Housecall Consult'
+        'win.ai.checkWord'           = 'Controle'
+        'win.ai.foldOut'             = '... +{0} regels (klik om te openen)'
+        'win.ai.foldIn'              = 'inklappen'
+        'win.ai.fixAskTitle'         = 'Mag Housecall dit doen?'
+        'win.ai.askHint'             = 'Enter om te kiezen, pijltjes of 1-{0}'
+        'win.ai.nothingChanged'      = 'Er is niets veranderd.'
+        'win.ai.viewInProblems'      = 'Bekijken onder Problemen'
+        'win.ai.kept'                = 'bewaard bij dit bezoek'
+        'win.ai.pictureTag'          = 'Afbeelding #{0}: {1}'
+        'win.ai.pictureDrop'         = 'Deze afbeelding niet meesturen'
+        'win.ai.pickAdd'             = 'Foutvenster toevoegen'
+        'win.ai.effortTitle'         = 'Denken'
+        'win.ai.effortDesc.medium'   = 'Gewoon antwoord'
+        'win.ai.effortDesc.high'     = 'Langer nadenken, kost iets meer'
+        'win.ai.effortDesc.low'      = 'Kort en snel, kost minder'
         'win.ai.effortNext.high'     = 'Bij de volgende vraag denkt de AI langer na.'
         'win.ai.effortNext.low'      = 'De volgende vraag krijgt een snel antwoord.'
         'win.ai.langNow.en'          = 'Vanaf nu antwoordt de AI in het Engels.'
@@ -10728,6 +10828,8 @@ $script:PhoneSeries = '^(Galaxy|Pixel|Redmi|POCO|Mi |Xiaomi|Xperia|moto|Nokia|On
 function Get-HcPhoneName {
     param([hashtable]$Props, [string]$DeviceName)
     $base = Get-HcPhoneBaseName $Props
+    # During an AI turn the owner's own name for the phone stays out (4 Dec).
+    if ($script:HcAiAnon) { return $base }
     $code = "$($Props['ro.product.model'])"
     $DeviceName = "$DeviceName".Trim()
     if (-not $DeviceName -or $DeviceName -eq $code -or $base -like "*$DeviceName*") { return $base }
@@ -12590,6 +12692,21 @@ $script:HcAdvice = New-Object System.Collections.ArrayList
 # short summaries, for the note ("Wat er gevonden is") and the invoice.
 $script:HcAiNotes = New-Object System.Collections.ArrayList
 
+# The AI chats of this visit, kept with the visit record (a8, 4 Dec): one
+# entry per conversation (Id, q, a, code), the latest answer replacing the
+# earlier one; a conversation with "Niet bewaren" is left out. Only
+# Shamil's side keeps them (the relay), never this PC.
+$script:HcAiChats = New-Object System.Collections.ArrayList
+# The AI's answers at earlier visits of this PC, as lines for the first
+# message of a conversation (from visit_get after the code).
+$script:HcAiEarlierChats = @()
+# What the AI cost during this visit, in dollars, and this month so far
+# (the credit meter, a9). Month stays $null until the relay has said it.
+$script:HcAiCost = [double]0
+$script:HcAiMonth = $null
+# The phone the AI's M checks read (a11): the worker's copy, set per turn.
+$script:HcAiPhone = $null
+
 # The ready-made options for that list; any other text can be typed.
 function Get-HcWorkPresets {
     @((T 'work.presets') -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
@@ -13151,6 +13268,8 @@ function New-HcVisitBody {
         problems = @($script:HcVisit | Where-Object { $_.FindingId -and $_.Code -notlike 'M*' } | ForEach-Object { @{ code = $_.Code; finding = $_.FindingId } })
         changes  = @(Get-HcVisitChanges)
         invoice_number = $(if ($InvoiceNumber) { $InvoiceNumber } else { $null })
+        # The AI chats of this visit (a8): question, answer and code only.
+        ai       = @($script:HcAiChats | Where-Object { $_ } | Select-Object -Last 5 | ForEach-Object { @{ q = $_.q; a = $_.a; code = $_.code } })
     }
 }
 
@@ -14448,10 +14567,20 @@ $script:HcWin = $null
 $script:HcThemes = @{
     light = @{ Bg = '#FFF8F0'; Panel = '#FFFFFF'; Side = '#F3EBE0'; Line = '#E6DCCF'; Text = '#16323F'; Soft = '#5D6F78'
                Hi = '#E8862E'; HiSoft = '#FDE9D4'; Ok = '#2E7D4F'; Bad = '#B3401F'; Warn = '#A86A12'
-               TabBar = '#16323F'; TabText = '#D9E4EA'; PrimaryBg = '#C96A1E'; PrimaryText = '#FFFFFF' }
+               # PrimaryBg #B35A12 since the 4 Dec finishing pass (was #C96A1E): white text on it now clears 4.5:1.
+               TabBar = '#16323F'; TabText = '#D9E4EA'; PrimaryBg = '#B35A12'; PrimaryText = '#FFFFFF'
+               # Consult (4 Dec): the terminal, white version. Darker orange and green than the
+               # window's own so they hold their contrast on near-white.
+               TBg = '#FCFBF8'; TUser = '#EDE9E2'; TLine = '#D8D2C8'; TFg = '#1E2A31'; TDim = '#5E6B72'; TStrong = '#10181C'
+               THi = '#B35A12'; TOk = '#1D7A45'; TWarn = '#8A5A00'; TBad = '#B3261E'; TSel = '#FBE7D3'; TBox = '#FFFFFF'
+               TPop = '#FFFFFF'; TPopSel = '#F3EDE4'; TSend = '#E8862E'; TSendText = '#1B1B1B' }
     dark  = @{ Bg = '#14232B'; Panel = '#1B2E38'; Side = '#11202A'; Line = '#27404D'; Text = '#E9F0F3'; Soft = '#9FB4BF'
                Hi = '#F0953F'; HiSoft = '#3A2A1C'; Ok = '#6FD59A'; Bad = '#FF8A73'; Warn = '#F2C066'
-               TabBar = '#0C181F'; TabText = '#BCD0DA'; PrimaryBg = '#F0953F'; PrimaryText = '#14232B' }
+               TabBar = '#0C181F'; TabText = '#BCD0DA'; PrimaryBg = '#F0953F'; PrimaryText = '#14232B'
+               # Consult, black version: the near-black terminal of Claude Code.
+               TBg = '#181A1B'; TUser = '#2B2F31'; TLine = '#3A3F42'; TFg = '#D9DCDD'; TDim = '#8F989C'; TStrong = '#F4F5F5'
+               THi = '#F0953F'; TOk = '#5FD08F'; TWarn = '#E8BE5A'; TBad = '#F2796B'; TSel = '#33302B'; TBox = '#26292B'
+               TPop = '#2B2E30'; TPopSel = '#3B3F42'; TSend = '#E8862E'; TSendText = '#1B1B1B' }
 }
 
 $script:HcTabs = @('start', 'problems', 'safety', 'phone', 'visit', 'pc', 'ai')
@@ -14516,6 +14645,9 @@ $script:HcWorkerScript = {
     $script:Lang = $Lang
     $script:IsAdmin = $IsAdmin
     $script:DryRun = $DryRun
+    # For the AI, a phone is named by its model only, never by the name its
+    # owner gave it ("Telefoon van Gerda"): Get-HcPhoneName (4 Dec, Hawk).
+    $script:HcAiAnon = $Kind -eq 'ai'
     switch ($Kind) {
         'check' {
             # A phone check reads the device chosen in the phone tab.
@@ -14560,7 +14692,9 @@ $script:HcWorkerScript = {
         'ai'     {
             $script:HcToken = $Body.Token
             $script:HcTokenExpires = $Body.Expires
-            Invoke-HcAiTurn $Body.Convo $Text $Body.Effort
+            # The phone chosen in the phone tab, for the M checks (a11), or none.
+            $script:HcAiPhone = $Body.Phone
+            Invoke-HcAiTurn $Body.Convo $Text $Body.Effort @($Body.Images)
         }
     }
 }.ToString()
@@ -14655,7 +14789,7 @@ function New-HcWindowXaml {
     <SolidColorBrush x:Key="Warn" Color="#A86A12"/>
     <SolidColorBrush x:Key="TabBar" Color="#16323F"/>
     <SolidColorBrush x:Key="TabText" Color="#D9E4EA"/>
-    <SolidColorBrush x:Key="PrimaryBg" Color="#C96A1E"/>
+    <SolidColorBrush x:Key="PrimaryBg" Color="#B35A12"/>
     <SolidColorBrush x:Key="PrimaryText" Color="#FFFFFF"/>
 
     <Style x:Key="HcButton" TargetType="{x:Type Button}">
@@ -14663,20 +14797,45 @@ function New-HcWindowXaml {
       <Setter Property="Background" Value="{DynamicResource Panel}"/>
       <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
-      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="Padding" Value="14,9"/>
       <Setter Property="Margin" Value="0,0,0,8"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <!-- Finishing pass (4 Dec): radius 12, the hover border glides in over 0.4 s (an overlay border whose
+           Opacity is animated, since the brushes are swapped by the theme and cannot be animated), a
+           double focus ring, and the button sinks 1 px while pressed. -->
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="{x:Type Button}">
-            <Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
-            </Border>
+            <Grid x:Name="Root">
+              <Border x:Name="Ring" Margin="-3" CornerRadius="15" BorderThickness="2" BorderBrush="{DynamicResource HiSoft}" Opacity="0" IsHitTestVisible="False"/>
+              <Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="1" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+              </Border>
+              <Border x:Name="Edge" CornerRadius="12" BorderThickness="1" BorderBrush="{DynamicResource Hi}" Opacity="0" IsHitTestVisible="False"/>
+            </Grid>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Hi}"/></Trigger>
-              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Hi}"/></Trigger>
+              <MultiTrigger>
+                <MultiTrigger.Conditions>
+                  <Condition Property="IsMouseOver" Value="True"/>
+                  <Condition Property="IsEnabled" Value="True"/>
+                </MultiTrigger.Conditions>
+                <MultiTrigger.EnterActions>
+                  <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Edge" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.4"/></Storyboard></BeginStoryboard>
+                </MultiTrigger.EnterActions>
+                <MultiTrigger.ExitActions>
+                  <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Edge" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.4"/></Storyboard></BeginStoryboard>
+                </MultiTrigger.ExitActions>
+              </MultiTrigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Hi}"/>
+                <Setter TargetName="Ring" Property="Opacity" Value="1"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Root" Property="RenderTransform"><Setter.Value><TranslateTransform Y="1"/></Setter.Value></Setter>
+              </Trigger>
               <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -14688,6 +14847,16 @@ function New-HcWindowXaml {
       <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBg}"/>
       <Setter Property="Foreground" Value="{DynamicResource PrimaryText}"/>
       <Setter Property="FontWeight" Value="Bold"/>
+      <Style.Triggers>
+        <!-- A soft orange glow on hover, only on the one button under the mouse (never idle: effects are slow on old laptops). -->
+        <MultiTrigger>
+          <MultiTrigger.Conditions>
+            <Condition Property="IsMouseOver" Value="True"/>
+            <Condition Property="IsEnabled" Value="True"/>
+          </MultiTrigger.Conditions>
+          <Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#E8862E" BlurRadius="16" ShadowDepth="0" Opacity="0.5"/></Setter.Value></Setter>
+        </MultiTrigger>
+      </Style.Triggers>
     </Style>
     <Style x:Key="HcQuiet" TargetType="{x:Type Button}" BasedOn="{StaticResource HcButton}">
       <Setter Property="Background" Value="Transparent"/>
@@ -14697,50 +14866,270 @@ function New-HcWindowXaml {
       <Setter Property="Padding" Value="6,4"/>
       <Setter Property="Margin" Value="0"/>
     </Style>
+    <!-- Every scrollbar (4 Dec): slim, rounded, in the theme's colours instead of
+         Windows' white bar on the dark theme. The track still pages on a click. -->
+    <Style x:Key="HcScrollPage" TargetType="{x:Type RepeatButton}">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type RepeatButton}"><Border Background="Transparent"/></ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="HcScrollThumb" TargetType="{x:Type Thumb}">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="IsTabStop" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Thumb}">
+            <Border x:Name="Bar" CornerRadius="4" Background="{DynamicResource Line}"/>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bar" Property="Background" Value="{DynamicResource Soft}"/></Trigger>
+              <Trigger Property="IsDragging" Value="True"><Setter TargetName="Bar" Property="Background" Value="{DynamicResource Hi}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="{x:Type ScrollBar}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Width" Value="12"/>
+      <Setter Property="MinWidth" Value="12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type ScrollBar}">
+            <Border Background="{TemplateBinding Background}" Padding="3,4,3,4">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource HcScrollPage}" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource HcScrollPage}" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+                <Track.Thumb><Thumb Style="{StaticResource HcScrollThumb}" MinHeight="28"/></Track.Thumb>
+              </Track>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="Orientation" Value="Horizontal">
+          <Setter Property="Width" Value="Auto"/>
+          <Setter Property="MinWidth" Value="0"/>
+          <Setter Property="Height" Value="12"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="{x:Type ScrollBar}">
+                <Border Background="{TemplateBinding Background}" Padding="4,3,4,3">
+                  <Track x:Name="PART_Track">
+                    <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource HcScrollPage}" Command="ScrollBar.PageLeftCommand"/></Track.DecreaseRepeatButton>
+                    <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource HcScrollPage}" Command="ScrollBar.PageRightCommand"/></Track.IncreaseRepeatButton>
+                    <Track.Thumb><Thumb Style="{StaticResource HcScrollThumb}" MinWidth="28"/></Track.Thumb>
+                  </Track>
+                </Border>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <!-- Consult (4 Dec): a pill, a round button and a terminal option row. -->
+    <Style x:Key="HcTermPill" TargetType="{x:Type Button}">
+      <Setter Property="Foreground" Value="{DynamicResource TDim}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource TLine}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Padding" Value="12,4"/>
+      <Setter Property="Margin" Value="0,0,6,4"/>
+      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1" CornerRadius="16" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource THi}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource THi}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="HcTermRound" TargetType="{x:Type Button}" BasedOn="{StaticResource HcTermPill}">
+      <Setter Property="Width" Value="38"/>
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="FontSize" Value="18"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="19">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource THi}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource THi}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="HcTermOpt" TargetType="{x:Type Button}">
+      <Setter Property="Foreground" Value="{DynamicResource TFg}"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Courier New"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Padding" Value="6,2"/>
+      <Setter Property="Margin" Value="0,1,0,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="{DynamicResource TSel}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="Background" Value="{DynamicResource TSel}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.6"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
     <Style x:Key="HcGroup" TargetType="{x:Type Button}" BasedOn="{StaticResource HcButton}">
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="BorderBrush" Value="Transparent"/>
       <Setter Property="FontSize" Value="17"/>
       <Setter Property="FontWeight" Value="Bold"/>
-      <Setter Property="Padding" Value="4,10"/>
+      <Setter Property="Padding" Value="4,12"/>
       <Setter Property="Margin" Value="0"/>
       <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
     </Style>
     <Style x:Key="HcTab" TargetType="{x:Type Button}">
       <Setter Property="Foreground" Value="{DynamicResource TabText}"/>
       <Setter Property="Background" Value="Transparent"/>
-      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="{x:Type Button}">
-            <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="8,8,0,0" Padding="16,9,16,10">
-              <ContentPresenter VerticalAlignment="Center"/>
-            </Border>
+            <Grid>
+              <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="10,10,0,0" Padding="16,10,16,11">
+                <ContentPresenter VerticalAlignment="Center"/>
+              </Border>
+              <Border x:Name="Hover" Background="#17FFFFFF" CornerRadius="10,10,0,0" Opacity="0" IsHitTestVisible="False"/>
+              <Border x:Name="Ring" CornerRadius="10,10,0,0" BorderThickness="2,2,2,0" BorderBrush="#CCFFFFFF" Opacity="0" IsHitTestVisible="False"/>
+            </Grid>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#FFFFFF"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+                <Trigger.EnterActions>
+                  <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.4"/></Storyboard></BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.4"/></Storyboard></BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Opacity" Value="1"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
       </Setter>
     </Style>
+    <!-- The open tab has its own template: the old hover turned its text white on the light page. -->
     <Style x:Key="HcTabOn" TargetType="{x:Type Button}" BasedOn="{StaticResource HcTab}">
       <Setter Property="Background" Value="{DynamicResource Bg}"/>
       <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type Button}">
+            <Grid>
+              <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="10,10,0,0" Padding="16,10,16,11">
+                <ContentPresenter VerticalAlignment="Center"/>
+              </Border>
+              <Border x:Name="Ring" CornerRadius="10,10,0,0" BorderThickness="2,2,2,0" BorderBrush="{DynamicResource Hi}" Opacity="0" IsHitTestVisible="False"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Opacity" Value="1"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
     </Style>
     <Style x:Key="HcPill" TargetType="{x:Type Button}">
       <Setter Property="Foreground" Value="{DynamicResource TabText}"/>
       <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Margin" Value="8,0,0,0"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="{x:Type Button}">
-            <Border x:Name="Box" Background="Transparent" BorderBrush="#55FFFFFF" BorderThickness="1" CornerRadius="13" Padding="10,3">
-              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
-            </Border>
+            <Grid x:Name="Root">
+              <Border x:Name="Box" Background="Transparent" BorderBrush="#59FFFFFF" BorderThickness="1" CornerRadius="15" Padding="14,4" MinHeight="30">
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+              </Border>
+              <Border x:Name="Edge" Background="#1AFFFFFF" BorderBrush="#99FFFFFF" BorderThickness="1" CornerRadius="15" Opacity="0" IsHitTestVisible="False"/>
+              <Border x:Name="Ring" Margin="-3" CornerRadius="18" BorderThickness="2" BorderBrush="#99FFFFFF" Opacity="0" IsHitTestVisible="False"/>
+            </Grid>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Hi}"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+                <Trigger.EnterActions>
+                  <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Edge" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.4"/></Storyboard></BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Edge" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.4"/></Storyboard></BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Ring" Property="Opacity" Value="1"/></Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Root" Property="RenderTransform"><Setter.Value><TranslateTransform Y="1"/></Setter.Value></Setter>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <!-- A text box with the same 12 px corner and the same hover glide and focus ring as the buttons. -->
+    <Style x:Key="HcInput" TargetType="{x:Type TextBox}">
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="MinHeight" Value="40"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="{x:Type TextBox}">
+            <Grid>
+              <Border x:Name="Ring" Margin="-3" CornerRadius="15" BorderThickness="2" BorderBrush="{DynamicResource HiSoft}" Opacity="0" IsHitTestVisible="False"/>
+              <Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+              </Border>
+              <Border x:Name="Edge" CornerRadius="12" BorderThickness="1" BorderBrush="{DynamicResource Hi}" Opacity="0" IsHitTestVisible="False"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                  <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Edge" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.4"/></Storyboard></BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Edge" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.4"/></Storyboard></BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Hi}"/>
+                <Setter TargetName="Ring" Property="Opacity" Value="1"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.6"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -14754,7 +15143,7 @@ function New-HcWindowXaml {
       <RowDefinition Height="*"/>
     </Grid.RowDefinitions>
 
-    <Border Background="{DynamicResource TabBar}" Padding="14,8,14,0">
+    <Border Background="{DynamicResource TabBar}" Padding="18,10,18,0">
       <DockPanel LastChildFill="False">
         <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="0,0,18,8" VerticalAlignment="Center">
           <Viewbox Width="30" Height="30">
@@ -14780,17 +15169,17 @@ function New-HcWindowXaml {
         <ColumnDefinition Width="380"/>
       </Grid.ColumnDefinitions>
       <Border Background="{DynamicResource Side}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
-        <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="SidePanel" Margin="16,14,16,14"/></ScrollViewer>
+        <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="SidePanel" Margin="16,18,16,18"/></ScrollViewer>
       </Border>
       <DockPanel Grid.Column="1">
-        <Grid DockPanel.Dock="Top" Margin="18,12,18,4">
-          <TextBox x:Name="ProblemSearch" FontSize="15" Padding="8,6,30,6" Background="{DynamicResource Panel}" Foreground="{DynamicResource Text}" BorderBrush="{DynamicResource Line}" CaretBrush="{DynamicResource Hi}"/>
-          <TextBlock x:Name="ProblemSearchHint" FontSize="15" Margin="11,7,0,0" IsHitTestVisible="False" Foreground="{DynamicResource Soft}"/>
+        <Grid DockPanel.Dock="Top" Margin="22,16,22,4">
+          <TextBox x:Name="ProblemSearch" Style="{StaticResource HcInput}" FontSize="15" Padding="14,6,30,6" Background="{DynamicResource Panel}" Foreground="{DynamicResource Text}" BorderBrush="{DynamicResource Line}" CaretBrush="{DynamicResource Hi}"/>
+          <TextBlock x:Name="ProblemSearchHint" FontSize="15" Margin="15,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" Foreground="{DynamicResource Soft}"/>
         </Grid>
-        <ScrollViewer x:Name="GroupsScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="GroupsPanel" Margin="18,6,18,18"/></ScrollViewer>
+        <ScrollViewer x:Name="GroupsScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="GroupsPanel" Margin="22,6,22,22"/></ScrollViewer>
       </DockPanel>
       <Border Grid.Column="2" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0">
-        <ScrollViewer x:Name="ResultScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="ResultPanel" Margin="18,16,18,18"/></ScrollViewer>
+        <ScrollViewer x:Name="ResultScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="ResultPanel" Margin="22,20,22,22"/></ScrollViewer>
       </Border>
     </Grid>
 
@@ -14800,15 +15189,15 @@ function New-HcWindowXaml {
         <ColumnDefinition Width="0.85*" MaxWidth="600"/>
       </Grid.ColumnDefinitions>
       <DockPanel>
-        <Border x:Name="FinishBarBorder" DockPanel.Dock="Bottom" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="22,12,22,8">
+        <Border x:Name="FinishBarBorder" DockPanel.Dock="Bottom" Background="{DynamicResource Bg}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="26,14,26,8">
           <StackPanel x:Name="FinishBar"/>
         </Border>
-        <ScrollViewer x:Name="FinishScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="FinishPanel" Margin="22,16,22,18"/></ScrollViewer>
+        <ScrollViewer x:Name="FinishScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="FinishPanel" Margin="26,20,26,22"/></ScrollViewer>
       </DockPanel>
       <Border Grid.Column="1" Background="{DynamicResource Side}" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0">
         <DockPanel>
-          <DockPanel x:Name="PreviewTop" DockPanel.Dock="Top" Margin="18,12,18,10" LastChildFill="False"/>
-          <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="PreviewPanel" Margin="18,0,18,18"/></ScrollViewer>
+          <DockPanel x:Name="PreviewTop" DockPanel.Dock="Top" Margin="20,16,20,12" LastChildFill="False"/>
+          <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="PreviewPanel" Margin="20,0,20,22"/></ScrollViewer>
         </DockPanel>
       </Border>
     </Grid>
@@ -14820,25 +15209,26 @@ function New-HcWindowXaml {
         <ColumnDefinition Width="380"/>
       </Grid.ColumnDefinitions>
       <Border Background="{DynamicResource Side}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
-        <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="PhoneSide" Margin="16,14,16,14"/></ScrollViewer>
+        <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="PhoneSide" Margin="16,18,16,18"/></ScrollViewer>
       </Border>
-      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="PhoneMain" Margin="20,16,20,18"/></ScrollViewer>
+      <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="PhoneMain" Margin="22,20,22,22"/></ScrollViewer>
       <Border Grid.Column="2" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0">
-        <ScrollViewer x:Name="PhoneResultScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="PhoneResultPanel" Margin="18,16,18,18"/></ScrollViewer>
+        <ScrollViewer x:Name="PhoneResultScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="PhoneResultPanel" Margin="22,20,22,22"/></ScrollViewer>
       </Border>
     </Grid>
 
-    <DockPanel Grid.Row="1" x:Name="AiTab" Visibility="Collapsed">
-      <Border DockPanel.Dock="Bottom" Padding="20,0,20,12">
-        <StackPanel x:Name="AiDock" MaxWidth="760"/>
+    <!-- Consult (4 Dec): the terminal ground, white or black with the theme. -->
+    <DockPanel Grid.Row="1" x:Name="AiTab" Visibility="Collapsed" Background="{DynamicResource TBg}">
+      <Border DockPanel.Dock="Bottom" Padding="20,6,20,10">
+        <StackPanel x:Name="AiDock" MaxWidth="860"/>
       </Border>
       <ScrollViewer x:Name="AiScroll" VerticalScrollBarVisibility="Auto">
-        <StackPanel x:Name="AiThread" Margin="20,10,20,18" MaxWidth="760"/>
+        <StackPanel x:Name="AiThread" Margin="22,10,22,18" MaxWidth="1000"/>
       </ScrollViewer>
     </DockPanel>
 
     <ScrollViewer Grid.Row="1" x:Name="OtherTab" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
-      <StackPanel x:Name="OtherPanel" Margin="26,22,26,22" MaxWidth="1100" HorizontalAlignment="Center"/>
+      <StackPanel x:Name="OtherPanel" Margin="26,24,26,28" MaxWidth="1100" HorizontalAlignment="Center"/>
     </ScrollViewer>
   </Grid>
 </Window>
@@ -14880,7 +15270,7 @@ function New-HcButton {
 
 function New-HcHeading {
     param([string]$Text)
-    New-HcText $Text.ToUpperInvariant() 12 'Soft' -Bold -Margin @(0, 14, 0, 6)
+    New-HcText $Text.ToUpperInvariant() 11.5 'Soft' -Bold -Margin @(0, 16, 0, 8)
 }
 
 # [ OK ], [ !! ], [ ! ] and [ -- ] as small framed tags, like the text menu.
@@ -14891,10 +15281,10 @@ function New-HcTag {
     if (-not $style) { $style = $map['skipped'] }
     $border = New-Object Windows.Controls.Border
     $border.BorderThickness = New-HcThickness @(1, 1, 1, 1)
-    $border.CornerRadius = New-Object Windows.CornerRadius(4)
-    $border.Padding = New-HcThickness @(4, 0, 4, 0)
-    $border.Margin = New-HcThickness @(0, 2, 8, 0)
-    $border.MinWidth = 28
+    $border.CornerRadius = New-Object Windows.CornerRadius(5)
+    $border.Padding = New-HcThickness @(5, 0, 5, 0)
+    $border.Margin = New-HcThickness @(0, 2, 10, 0)
+    $border.MinWidth = 30
     $border.VerticalAlignment = 'Top'
     $border.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, $style[1])
     $t = New-HcText $style[0] 11 $style[1] -Bold -Margin @(0, 0, 0, 0)
@@ -14908,7 +15298,7 @@ function New-HcTag {
 function New-HcLine {
     param([string]$Status, [string]$Text, [string]$Brush = 'Text')
     $row = New-Object Windows.Controls.DockPanel
-    $row.Margin = New-HcThickness @(0, 0, 0, 6)
+    $row.Margin = New-HcThickness @(0, 0, 0, 8)
     $tag = New-HcTag $Status
     [Windows.Controls.DockPanel]::SetDock($tag, 'Left')
     [void]$row.Children.Add($tag)
@@ -14920,12 +15310,15 @@ function New-HcLine {
 function New-HcBox {
     param([string]$Title, [object[]]$Children, [string]$Background = 'HiSoft')
     $box = New-Object Windows.Controls.Border
-    $box.CornerRadius = New-Object Windows.CornerRadius(8)
-    $box.Padding = New-HcThickness @(12, 10, 12, 8)
-    $box.Margin = New-HcThickness @(0, 6, 0, 10)
+    $box.CornerRadius = New-Object Windows.CornerRadius(12)
+    $box.Padding = New-HcThickness @(14, 12, 14, 10)
+    $box.Margin = New-HcThickness @(0, 8, 0, 12)
+    # The same 1 px edge on every card; the orange-tinted one keeps it in its own colour (so it stays unseen).
+    $box.BorderThickness = New-HcThickness @(1, 1, 1, 1)
     $box.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, $Background)
+    $box.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, $(if ($Background -eq 'HiSoft') { 'HiSoft' } else { 'Line' }))
     $stack = New-Object Windows.Controls.StackPanel
-    if ($Title) { [void]$stack.Children.Add((New-HcText $Title.TrimEnd(':').ToUpperInvariant() 12 'Hi' -Bold -Margin @(0, 0, 0, 4))) }
+    if ($Title) { [void]$stack.Children.Add((New-HcText $Title.TrimEnd(':').ToUpperInvariant() 11.5 'Hi' -Bold -Margin @(0, 0, 0, 4))) }
     foreach ($c in $Children) { [void]$stack.Children.Add($c) }
     $box.Child = $stack
     $box
@@ -15163,7 +15556,8 @@ function Update-HcGroups {
         }
         [void]$panel.Children.Add((New-HcText (T 'win.search.found' $hits.Count) 13 'Soft' -Bold -Margin @(2, 4, 0, 8)))
         $wrap = New-Object Windows.Controls.WrapPanel
-        foreach ($problem in $hits) { [void]$wrap.Children.Add((New-HcProblemButton $problem -WithArea)) }
+        $wrap.ItemWidth = Get-HcCardWidth 0
+        foreach ($problem in $hits) { [void]$wrap.Children.Add((New-HcProblemButton $problem -WithArea -Fill)) }
         [void]$panel.Children.Add($wrap)
         return
     }
@@ -15194,7 +15588,8 @@ function Update-HcGroups {
         if ($open) {
             $wrap = New-Object Windows.Controls.WrapPanel
             $wrap.Margin = New-HcThickness @(20, 0, 0, 10)
-            foreach ($problem in $script:Areas[$letter]) { [void]$wrap.Children.Add((New-HcProblemButton $problem)) }
+            $wrap.ItemWidth = Get-HcCardWidth 20
+            foreach ($problem in $script:Areas[$letter]) { [void]$wrap.Children.Add((New-HcProblemButton $problem -Fill)) }
             [void]$panel.Children.Add($wrap)
         }
         $rule = New-Object Windows.Controls.Border
@@ -15204,10 +15599,26 @@ function Update-HcGroups {
     }
 }
 
+# The width of one problem card so the cards fill the column (4 Dec): as many
+# as fit at 210 px or more, sharing the width evenly (each slot includes the
+# card's 8 px gap). $Indent is the wrap's own left margin. 234 before the
+# column has a size (the old fixed card plus its gap).
+function Get-HcCardWidth {
+    param([double]$Indent = 0)
+    $w = $script:HcWin
+    $scroll = $w.Window.FindName('GroupsScroll')
+    $panel = $w.Window.FindName('GroupsPanel')
+    if (-not $scroll -or $scroll.ViewportWidth -le 0) { return 234 }
+    $avail = $scroll.ViewportWidth - $panel.Margin.Left - $panel.Margin.Right - $Indent - 1
+    if ($avail -lt 218) { return [Math]::Max(120, [Math]::Floor($avail)) }
+    $cols = [Math]::Max(1, [Math]::Floor($avail / 218))
+    [Math]::Floor($avail / $cols)
+}
+
 # One problem's button: its code, its name, and once checked a dot in the
 # colour of its result, with the first line that is not all right as tip.
 function New-HcProblemButton {
-    param([string]$Problem, [switch]$WithArea)
+    param([string]$Problem, [switch]$WithArea, [switch]$Fill)
     $w = $script:HcWin
     $content = New-Object Windows.Controls.DockPanel
     $left = New-Object Windows.Controls.StackPanel
@@ -15237,7 +15648,9 @@ function New-HcProblemButton {
     }
     [void]$content.Children.Add($text)
     $b = New-HcButton $content @{ Do = 'problem'; Code = $Problem }
-    $b.Width = 226
+    # In the groups the cards fill the width (the wrap's ItemWidth, 4 Dec);
+    # elsewhere they keep the fixed width.
+    if (-not $Fill) { $b.Width = 226 }
     $b.MinHeight = 52
     $b.Margin = New-HcThickness @(0, 0, 8, 8)
     if ($tip) { $b.ToolTip = $tip }
@@ -15345,13 +15758,13 @@ function Update-HcResult {
     $add = { param($element) [void]$panel.Children.Add($element) }
 
     if ($w.Code -and $w.View -in @('input', 'busy', 'report')) {
-        & $add (New-HcText ($w.Code + '  ' + (T "problem.$($w.Code)")) 19 'Text' -Bold -Margin @(0, 0, 0, 10))
+        & $add (New-HcText ($w.Code + '  ' + (T "problem.$($w.Code)")) 21 'Text' -Bold -Margin @(0, 0, 0, 12))
     } elseif ($w.View -eq 'checkall') {
-        & $add (New-HcText (T 'win.checkAll') 19 'Text' -Bold -Margin @(0, 0, 0, 10))
+        & $add (New-HcText (T 'win.checkAll') 21 'Text' -Bold -Margin @(0, 0, 0, 12))
     } elseif ($w.View -eq 'changes') {
-        & $add (New-HcText (T 'win.changes.title') 19 'Text' -Bold -Margin @(0, 0, 0, 10))
+        & $add (New-HcText (T 'win.changes.title') 21 'Text' -Bold -Margin @(0, 0, 0, 12))
     } else {
-        & $add (New-HcText (T 'win.result') 19 'Text' -Bold -Margin @(0, 0, 0, 10))
+        & $add (New-HcText (T 'win.result') 21 'Text' -Bold -Margin @(0, 0, 0, 12))
     }
     if ($w.Banner) { & $add (New-HcText $w.Banner 14.5 'Ok' -Bold) }
     if ($w.Notice) { & $add (New-HcText $w.Notice 14.5 'Warn' -Bold) }
@@ -15365,9 +15778,9 @@ function Update-HcResult {
             $ask = switch ($w.Code) { 'A3' { T 'site.ask' } 'M8' { T 'pair.ask' } default { T 'mail.ask' } }
             & $add (New-HcText $ask 15 'Text')
             $box = New-Object Windows.Controls.TextBox
+            $box.Style = $w.Window.FindResource('HcInput')
             $box.FontSize = 16
-            $box.Padding = New-HcThickness @(6, 5, 6, 5)
-            $box.Margin = New-HcThickness @(0, 4, 0, 10)
+            $box.Margin = New-HcThickness @(0, 4, 0, 12)
             $box.Text = "$($w.Input)"
             $box.Tag = @{ Do = 'input' }
             $box.SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'Bg')
@@ -15632,7 +16045,7 @@ function Update-HcOther {
     $panel.Children.Clear()
     $add = { param($element) [void]$panel.Children.Add($element) }
     if ($w.Tab -eq 'problems') { return }
-    if ($w.Tab -notin @('visit', 'start')) { & $add (New-HcText (T "win.tab.$($w.Tab)") 24 'Text' -Bold -Margin @(0, 0, 0, 12)) }
+    if ($w.Tab -notin @('visit', 'start')) { & $add (New-HcText (T "win.tab.$($w.Tab)") 22 'Text' -Bold -Margin @(0, 0, 0, 12)) }
     switch ($w.Tab) {
         'start' { Update-HcStartPanel $panel }
         'safety' {
@@ -15646,8 +16059,8 @@ function Update-HcOther {
                 $style = if ($code -eq 'F3') { 'HcPrimary' } else { 'HcButton' }
                 [void]$card.Children.Add((New-HcButton ((T 'win.check') + " ($code)") @{ Do = 'problem'; Code = $code } $style))
                 $box = New-HcBox '' @($card) 'Panel'
-                $box.Margin = New-HcThickness @(0, 0, 14, 14)
-                $box.Padding = New-HcThickness @(16, 14, 16, 8)
+                $box.Margin = New-HcThickness @(0, 0, 16, 16)
+                $box.Padding = New-HcThickness @(18, 16, 18, 10)
                 [void]$wrap.Children.Add($box)
             }
             & $add $wrap
@@ -16037,6 +16450,15 @@ function Show-HcWindow {
     # opens the best match, Esc empties it, Ctrl+F jumps to it.
     $search = $window.FindName('ProblemSearch')
     $search.Add_TextChanged({ try { Update-HcGroups } catch { } })
+    # The problem cards fill the column: drawn again when its width changes
+    # (a resized window, a scrollbar coming or going), only if a card's width does.
+    $window.FindName('GroupsScroll').Add_ScrollChanged({
+        try {
+            if ($_.ViewportWidthChange -eq 0) { return }
+            $cw = Get-HcCardWidth 20
+            if ($cw -ne $script:HcWin.CardWidth) { $script:HcWin.CardWidth = $cw; Update-HcGroups }
+        } catch { }
+    })
     $search.Add_KeyDown({
         if ($_.Key -eq 'Return' -and $script:HcWin.SearchFirst) { $_.Handled = $true; Open-HcProblem $script:HcWin.SearchFirst }
         elseif ($_.Key -eq 'Escape') { $_.Handled = $true; $this.Text = '' }
@@ -16049,6 +16471,9 @@ function Show-HcWindow {
             $box = $w.Window.FindName('ProblemSearch')
             [void]$box.Focus()
             $box.SelectAll()
+        } elseif ($script:HcWin.Tab -eq 'ai') {
+            # Consult: Esc stops, 1/2/arrows/Enter answer the box in the thread.
+            Invoke-HcAiWindowKey $_
         }
     })
     Update-HcAll
@@ -16552,6 +16977,12 @@ function Complete-HcKnown {
     $w = $script:HcWin
     $r = Get-HcRelayResult $Output
     if ($ErrorText -or -not $r -or -not $r.Ok) { return }
+    # The AI's answers at earlier visits (a8), newest first, at most three,
+    # for the first message of an AI-hulp conversation.
+    $script:HcAiEarlierChats = @(foreach ($v in @($r.Data.visits | Where-Object { $_ })) {
+        $when = Format-HcVisitLine $v
+        foreach ($c in @($v.ai_chats | Where-Object { $_ })) { Format-HcAiChatLine $c ($when -replace ' \(.*$', '') -NoQuestion }
+    }) | Select-Object -First 3
     $label = @($r.Data.visits | Where-Object { $_ -and $_.label } | Select-Object -First 1).label
     if (-not $label) { return }
     $script:HcKnownLabel = $label
@@ -16594,7 +17025,7 @@ function New-HcVisitToggle {
 function New-HcSection {
     param([string]$Title, [string]$Note)
     $head = New-Object Windows.Controls.WrapPanel
-    $head.Margin = New-HcThickness @(0, 14, 0, 8)
+    $head.Margin = New-HcThickness @(0, 18, 0, 8)
     [void]$head.Children.Add((New-HcText $Title 17 'Text' -Bold -Margin @(0, 0, 10, 0)))
     if ($Note) {
         $n = New-HcText $Note 13 'Soft' -Margin @(0, 3, 0, 0)
@@ -16630,9 +17061,9 @@ function Set-HcBoxCase {
 function New-HcTextBox {
     param([string]$Value)
     $box = New-Object Windows.Controls.TextBox
+    $box.Style = $script:HcWin.Window.FindResource('HcInput')
     $box.Text = $Value
     $box.FontSize = 15
-    $box.Padding = New-HcThickness @(8, 6, 8, 6)
     $box.SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'Panel')
     $box.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'Text')
     $box.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty, 'Line')
@@ -16643,8 +17074,8 @@ function New-HcTextBox {
 function New-HcChip {
     param([string]$Text, [hashtable]$Tag, [switch]$On)
     $b = New-HcButton $Text $Tag $(if ($On) { 'HcPrimary' } else { 'HcButton' })
-    $b.Padding = New-HcThickness @(11, 5, 11, 5)
-    $b.Margin = New-HcThickness @(0, 0, 6, 6)
+    $b.Padding = New-HcThickness @(14, 6, 14, 6)
+    $b.Margin = New-HcThickness @(0, 0, 8, 8)
     $b
 }
 
@@ -16915,6 +17346,9 @@ function Update-HcPreview {
         [Windows.Controls.DockPanel]::SetDock($modes, 'Right')
         foreach ($m in @('invoice', 'receipt', 'note')) {
             $b = New-HcChip (T "win.fin.mode.$m") @{ Do = 'finMode'; Mode = $m } -On:($f.Mode -eq $m)
+            # Tighter than the form's chips: the label and all three have to fit in the preview column.
+            $b.Padding = New-HcThickness @(11, 6, 11, 6)
+            $b.Margin = New-HcThickness @(0, 0, 6, 6)
             $b.IsEnabled = -not ($m -ne 'note' -and $f.Offline) -and $f.Stage -ne 'working'
             [void]$modes.Children.Add($b)
         }
@@ -18388,14 +18822,14 @@ function Complete-HcPcLoad {
 function New-HcCard {
     param([string]$Title, [object[]]$Children)
     $stack = New-Object Windows.Controls.StackPanel
-    [void]$stack.Children.Add((New-HcText $Title.ToUpperInvariant() 12 'Soft' -Bold -Margin @(0, 0, 0, 8)))
+    [void]$stack.Children.Add((New-HcText $Title.ToUpperInvariant() 11.5 'Soft' -Bold -Margin @(0, 0, 0, 8)))
     foreach ($c in $Children) { if ($c) { [void]$stack.Children.Add($c) } }
     $card = New-Object Windows.Controls.Border
     $card.Width = 300
-    $card.CornerRadius = New-Object Windows.CornerRadius(12)
+    $card.CornerRadius = New-Object Windows.CornerRadius(14)
     $card.BorderThickness = New-HcThickness @(1, 1, 1, 1)
-    $card.Padding = New-HcThickness @(16, 14, 16, 10)
-    $card.Margin = New-HcThickness @(0, 0, 14, 14)
+    $card.Padding = New-HcThickness @(18, 16, 18, 12)
+    $card.Margin = New-HcThickness @(0, 0, 16, 16)
     $card.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'Panel')
     $card.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'Line')
     $card.Child = $stack
@@ -18630,10 +19064,10 @@ function New-HcPhoneCard {
     $stack = New-Object Windows.Controls.StackPanel
     foreach ($c in $Children) { if ($c) { [void]$stack.Children.Add($c) } }
     $card = New-Object Windows.Controls.Border
-    $card.CornerRadius = New-Object Windows.CornerRadius(12)
+    $card.CornerRadius = New-Object Windows.CornerRadius(14)
     $card.BorderThickness = New-HcThickness @(1, 1, 1, 1)
-    $card.Padding = New-HcThickness @(16, 14, 16, 10)
-    $card.Margin = New-HcThickness @(0, 0, 0, 14)
+    $card.Padding = New-HcThickness @(18, 16, 18, 12)
+    $card.Margin = New-HcThickness @(0, 0, 0, 16)
     $card.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, $Background)
     $card.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, $Border)
     $card.Child = $stack
@@ -19088,7 +19522,7 @@ function New-HcStartCard {
     }
     [void]$head.Children.Add((New-HcText $Title 18 'Text' -Bold -Margin @(0, 2, 0, 0)))
     $card = New-HcPhoneCard (@($head) + @($Children))
-    $card.Padding = New-HcThickness @(18, 14, 18, 12)
+    $card.Padding = New-HcThickness @(20, 16, 20, 14)
     $card
 }
 
@@ -19167,9 +19601,9 @@ function New-HcStartAskCard {
     $lines = @()
     $lines += New-HcText (T 'start.searchLabel') 13 'Soft' -Margin @(0, 0, 0, 4)
     $box = New-Object Windows.Controls.TextBox
+    $box.Style = $w.Window.FindResource('HcInput')
     $box.FontSize = 15
-    $box.Padding = New-HcThickness @(8, 6, 8, 6)
-    $box.Margin = New-HcThickness @(0, 0, 0, 10)
+    $box.Margin = New-HcThickness @(0, 0, 0, 12)
     $box.SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'Bg')
     $box.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'Text')
     $box.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty, 'Line')
@@ -19231,6 +19665,299 @@ function Submit-HcStartSearch {
     $box.CaretIndex = $box.Text.Length
 }
 
+# ==================================================== src\capture.ps1 ==
+# Letting the AI see an error window (a3): a list of the windows the
+# technician might mean, one picture of the window they pick, and the image
+# block the relay sends on to the AI.
+#
+# The picture is taken of that window only, even when Housecall's own window
+# is on top of it, and it lives in memory: it is never written to a file.
+# Nothing here shows text to the technician, so nothing here is in T.
+
+<#
+    The Windows side. List() walks the top-level windows the way Alt+Tab
+    would see them; Grab() copies one window with PrintWindow (the flag 2 =
+    PW_RENDERFULLCONTENT, so modern apps draw too) and cuts the invisible
+    shadow border off with DWMWA_EXTENDED_FRAME_BOUNDS.
+
+    Grab() asks for per-monitor DPI awareness on its own thread only, so the
+    sizes Windows gives are real pixels on a scaled screen, and puts it back
+    afterwards. If PrintWindow with that flag gives a black picture, it tries
+    once more the plain way (flag 0), and gives nothing when that is black too.
+
+    There is deliberately NO copy of the screen as a last resort: Defender's
+    script scanner (AMSI) blocked the whole setup.ps1 as malicious when the
+    .NET screen-copy call was in it (4 Dec 2026, proved by building with and
+    without it), and a screen copy would show whatever covers the window,
+    which is not what was picked.
+#>
+function Initialize-HcCapture {
+    if ('Housecall.WinCapture' -as [type]) { return }
+    Add-Type -Namespace Housecall -Name WinCapture -ReferencedAssemblies System.Drawing -MemberDefinition @"
+[StructLayout(LayoutKind.Sequential)]
+public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+public class Win {
+    public System.IntPtr Hwnd; public string Title; public string ClassName; public string ProcessName;
+    public int ProcessId; public int Width; public int Height;
+}
+public delegate bool EnumProc(System.IntPtr h, System.IntPtr l);
+[DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, System.IntPtr l);
+[DllImport("user32.dll")] static extern bool IsWindow(System.IntPtr h);
+[DllImport("user32.dll")] static extern bool IsWindowVisible(System.IntPtr h);
+[DllImport("user32.dll")] static extern bool IsIconic(System.IntPtr h);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(System.IntPtr h, System.Text.StringBuilder sb, int max);
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(System.IntPtr h, System.Text.StringBuilder sb, int max);
+[DllImport("user32.dll")] static extern int GetWindowLong(System.IntPtr h, int index);
+[DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(System.IntPtr h, out uint pid);
+[DllImport("user32.dll")] static extern bool GetWindowRect(System.IntPtr h, out RECT r);
+[DllImport("user32.dll")] static extern bool PrintWindow(System.IntPtr h, System.IntPtr dc, uint flags);
+[DllImport("user32.dll")] static extern bool IsHungAppWindow(System.IntPtr h);
+[DllImport("user32.dll")] static extern System.IntPtr SendMessageTimeout(System.IntPtr h, uint msg, System.IntPtr w, System.IntPtr l, uint flags, uint timeout, out System.IntPtr result);
+[DllImport("user32.dll")] static extern System.IntPtr SetThreadDpiAwarenessContext(System.IntPtr ctx);
+[DllImport("kernel32.dll")] static extern System.IntPtr GetConsoleWindow();
+[DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(System.IntPtr h, int attr, out int value, int size);
+[DllImport("dwmapi.dll", EntryPoint = "DwmGetWindowAttribute")] static extern int DwmGetWindowRect(System.IntPtr h, int attr, out RECT value, int size);
+
+static string Text(System.IntPtr h, bool title) {
+    System.Text.StringBuilder sb = new System.Text.StringBuilder(260);
+    int n = title ? GetWindowText(h, sb, 260) : GetClassName(h, sb, 260);
+    return n > 0 ? sb.ToString() : "";
+}
+
+// The visible frame, without the shadow. Falls back to the plain window rectangle.
+static RECT Frame(System.IntPtr h, RECT plain) {
+    RECT f;
+    if (DwmGetWindowRect(h, 9, out f, System.Runtime.InteropServices.Marshal.SizeOf(typeof(RECT))) == 0 && f.Right > f.Left && f.Bottom > f.Top) return f;
+    return plain;
+}
+
+static bool Cloaked(System.IntPtr h) {
+    int c;
+    return DwmGetWindowAttribute(h, 14, out c, 4) == 0 && c != 0;
+}
+
+public static System.Collections.Generic.List<Win> List(int ownPid) {
+    System.Collections.Generic.List<Win> found = new System.Collections.Generic.List<Win>();
+    System.Collections.Generic.Dictionary<uint, string> names = new System.Collections.Generic.Dictionary<uint, string>();
+    System.IntPtr console = GetConsoleWindow();
+    EnumWindows(delegate (System.IntPtr h, System.IntPtr l) {
+        try {
+            if (h == console || !IsWindowVisible(h) || IsIconic(h) || Cloaked(h)) return true;
+            // A frozen program: drawing it would freeze Housecall too (Hawk, 4 Dec).
+            if (IsHungAppWindow(h)) return true;
+            string title = Text(h, true);
+            if (title.Length == 0) return true;
+            string cls = Text(h, false);
+            if (cls == "Progman" || cls == "WorkerW" || cls == "Shell_TrayWnd" || cls == "Shell_SecondaryTrayWnd") return true;
+            int ex = GetWindowLong(h, -20);
+            if ((ex & 0x80) != 0 && (ex & 0x40000) == 0) return true; // a tool window
+            uint pid; GetWindowThreadProcessId(h, out pid);
+            if (pid == (uint)ownPid) return true;
+            RECT r; if (!GetWindowRect(h, out r)) return true;
+            RECT f = Frame(h, r);
+            int w = f.Right - f.Left, ht = f.Bottom - f.Top;
+            if (w < 80 || ht < 80) return true;
+            string name;
+            if (!names.TryGetValue(pid, out name)) {
+                try { name = System.Diagnostics.Process.GetProcessById((int)pid).ProcessName; } catch { name = ""; }
+                names[pid] = name;
+            }
+            Win x = new Win(); x.Hwnd = h; x.Title = title; x.ClassName = cls; x.ProcessName = name;
+            x.ProcessId = (int)pid; x.Width = w; x.Height = ht;
+            found.Add(x);
+        } catch { }
+        return true;
+    }, System.IntPtr.Zero);
+    return found;
+}
+
+// True when the window shows no colour at all at a grid of points inside crop.
+static bool AllBlack(System.Drawing.Bitmap bmp, System.Drawing.Rectangle crop) {
+    System.Drawing.Imaging.BitmapData d = bmp.LockBits(crop, System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format24bppRgb);
+    try {
+        for (int gy = 0; gy < 12; gy++) {
+            for (int gx = 0; gx < 12; gx++) {
+                int x = (crop.Width - 1) * gx / 11, y = (crop.Height - 1) * gy / 11;
+                System.IntPtr p = new System.IntPtr(d.Scan0.ToInt64() + (long)y * d.Stride + (long)x * 3);
+                if (System.Runtime.InteropServices.Marshal.ReadByte(p) != 0 || System.Runtime.InteropServices.Marshal.ReadByte(p, 1) != 0 || System.Runtime.InteropServices.Marshal.ReadByte(p, 2) != 0) return false;
+            }
+        }
+        return true;
+    } finally { bmp.UnlockBits(d); }
+}
+
+// One window as a picture the caller must Dispose, or null.
+public static System.Drawing.Bitmap Grab(System.IntPtr h) {
+    if (!IsWindow(h) || IsIconic(h)) return null;
+    // Does the window still answer? WM_NULL, given up after a second when the
+    // program is frozen (SMTO_ABORTIFHUNG), so Housecall never waits on it.
+    System.IntPtr answer;
+    if (IsHungAppWindow(h) || SendMessageTimeout(h, 0, System.IntPtr.Zero, System.IntPtr.Zero, 2, 1000, out answer) == System.IntPtr.Zero) return null;
+    System.IntPtr old = System.IntPtr.Zero;
+    try { old = SetThreadDpiAwarenessContext(new System.IntPtr(-4)); } catch { }
+    try {
+        RECT wr; if (!GetWindowRect(h, out wr)) return null;
+        RECT fr = Frame(h, wr);
+        int ww = wr.Right - wr.Left, wh = wr.Bottom - wr.Top;
+        int w = fr.Right - fr.Left, ht = fr.Bottom - fr.Top;
+        if (ww < 1 || wh < 1 || w < 1 || ht < 1 || ww > 16384 || wh > 16384) return null;
+        System.Drawing.Bitmap full = new System.Drawing.Bitmap(ww, wh, System.Drawing.Imaging.PixelFormat.Format24bppRgb);
+        try {
+            int ox = System.Math.Max(0, fr.Left - wr.Left), oy = System.Math.Max(0, fr.Top - wr.Top);
+            System.Drawing.Rectangle crop = new System.Drawing.Rectangle(ox, oy, System.Math.Min(w, ww - ox), System.Math.Min(ht, wh - oy));
+            if (crop.Width < 1 || crop.Height < 1) return null;
+            // Flag 2 = PW_RENDERFULLCONTENT; when that leaves it black, the plain way once.
+            uint[] tries = { 2, 0 };
+            foreach (uint flags in tries) {
+                bool ok;
+                using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(full)) {
+                    System.IntPtr dc = g.GetHdc();
+                    try { ok = PrintWindow(h, dc, flags); } finally { g.ReleaseHdc(dc); }
+                }
+                if (!ok || AllBlack(full, crop)) continue;
+                System.Drawing.Bitmap cut = new System.Drawing.Bitmap(crop.Width, crop.Height, System.Drawing.Imaging.PixelFormat.Format24bppRgb);
+                try {
+                    using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(cut)) {
+                        g.DrawImage(full, new System.Drawing.Rectangle(0, 0, crop.Width, crop.Height), crop, System.Drawing.GraphicsUnit.Pixel);
+                    }
+                    return cut;
+                } catch { cut.Dispose(); throw; }
+            }
+            return null;
+        } finally { full.Dispose(); }
+    } finally {
+        if (old != System.IntPtr.Zero) { try { SetThreadDpiAwarenessContext(old); } catch { } }
+    }
+}
+
+public static System.IntPtr ConsoleWindow() { return GetConsoleWindow(); }
+"@
+}
+
+<#
+    The windows the technician might mean, as objects with Hwnd, Title,
+    ProcessName, Width, Height (and ClassName). Never Housecall's own
+    windows, windows without a title, hidden/cloaked, tool and minimized
+    ones, tiny ones, the desktop and the taskbar. Likely error dialogs come
+    first (class #32770, or a small window); the rest keep Windows' own
+    front-to-back order. An empty list when Windows will not say.
+#>
+function Get-HcCaptureWindows {
+    $found = $null
+    try {
+        Initialize-HcCapture
+        $found = [Housecall.WinCapture]::List([int]$PID)
+    } catch { return @() }
+    $rows = @()
+    $i = 0
+    foreach ($w in $found) {
+        $i++
+        $likely = ($w.ClassName -eq '#32770') -or ($w.Width -le 800 -and $w.Height -le 500)
+        $rows += [pscustomobject]@{
+            Hwnd = $w.Hwnd; Title = $w.Title; ProcessName = $w.ProcessName
+            Width = $w.Width; Height = $w.Height; ClassName = $w.ClassName
+            Rank = $(if ($likely) { 0 } else { 1 }); Order = $i
+        }
+    }
+    @($rows | Sort-Object Rank, Order | Select-Object Hwnd, Title, ProcessName, Width, Height, ClassName)
+}
+
+# A frozen picture for the screen, made from the bytes already in memory.
+function New-HcCapturePreview {
+    param([byte[]]$Bytes)
+    try {
+        Add-Type -AssemblyName PresentationCore -ErrorAction Stop
+        $ms = New-Object System.IO.MemoryStream (, $Bytes)
+        try {
+            $img = New-Object System.Windows.Media.Imaging.BitmapImage
+            $img.BeginInit()
+            $img.CacheOption = [System.Windows.Media.Imaging.BitmapCacheOption]::OnLoad
+            $img.StreamSource = $ms
+            $img.EndInit()
+            $img.Freeze()
+            return $img
+        } finally { $ms.Dispose() }
+    } catch { return $null }
+}
+
+<#
+    Scales the picture down so its long side is at most $MaxSide, then
+    encodes it in memory as JPEG (or PNG when that is smaller). If the text
+    would be longer than $MaxBase64 it tries a lower quality, then a smaller
+    picture. $null when nothing fits.
+#>
+function ConvertTo-HcCaptureImage {
+    param(
+        [System.Drawing.Bitmap]$Bitmap,
+        [int]$MaxSide = 1280,
+        [int]$MaxBase64 = 400000
+    )
+    $jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' } | Select-Object -First 1
+    $long = [Math]::Max($Bitmap.Width, $Bitmap.Height)
+    $scale = 1.0
+    if ($long -gt $MaxSide) { $scale = $MaxSide / $long }
+    for ($step = 0; $step -lt 8; $step++) {
+        $w = [Math]::Max(1, [int][Math]::Round($Bitmap.Width * $scale))
+        $h = [Math]::Max(1, [int][Math]::Round($Bitmap.Height * $scale))
+        $small = New-Object System.Drawing.Bitmap $w, $h, ([System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+        try {
+            $g = [System.Drawing.Graphics]::FromImage($small)
+            try {
+                $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+                $g.DrawImage($Bitmap, 0, 0, $w, $h)
+            } finally { $g.Dispose() }
+            $png = $null
+            $ms = New-Object System.IO.MemoryStream
+            try { $small.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png); $png = $ms.ToArray() } finally { $ms.Dispose() }
+            foreach ($quality in 80, 65, 50) {
+                $jpeg = $null
+                $params = New-Object System.Drawing.Imaging.EncoderParameters 1
+                $params.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), ([long]$quality)
+                $ms = New-Object System.IO.MemoryStream
+                try { $small.Save($ms, $jpegCodec, $params); $jpeg = $ms.ToArray() } finally { $ms.Dispose(); $params.Dispose() }
+                if ($png.Length -lt $jpeg.Length) { $bytes = $png; $type = 'image/png' } else { $bytes = $jpeg; $type = 'image/jpeg' }
+                $text = [Convert]::ToBase64String($bytes)
+                if ($text.Length -le $MaxBase64) {
+                    return @{
+                        MediaType = $type; Base64 = $text; Width = $w; Height = $h
+                        Bytes = $bytes.Length; Preview = (New-HcCapturePreview $bytes)
+                    }
+                }
+            }
+        } finally { $small.Dispose() }
+        $scale = $scale * 0.75
+    }
+    $null
+}
+
+<#
+    One window as a picture, in memory only: @{ MediaType; Base64; Width;
+    Height; Bytes; Preview } (Preview = a frozen WPF BitmapSource), or $null
+    when the window is gone, minimized, or could not be captured. Takes the
+    picture of that window alone, even when something else is on top of it.
+#>
+function Get-HcWindowPicture {
+    param([IntPtr]$Hwnd)
+    $bmp = $null
+    try {
+        if ($Hwnd -eq [IntPtr]::Zero) { return $null }
+        Initialize-HcCapture
+        Add-Type -AssemblyName System.Drawing -ErrorAction Stop
+        $bmp = [Housecall.WinCapture]::Grab($Hwnd)
+        if (-not $bmp) { return $null }
+        return (ConvertTo-HcCaptureImage -Bitmap $bmp)
+    } catch { return $null } finally {
+        if ($bmp) { $bmp.Dispose() }
+    }
+}
+
+# The content block the relay passes on to the AI for one picture.
+function New-HcImageBlock {
+    param([hashtable]$Picture)
+    if (-not $Picture -or -not $Picture.Base64 -or -not $Picture.MediaType) { return $null }
+    @{ type = 'image'; source = @{ type = 'base64'; media_type = [string]$Picture.MediaType; data = [string]$Picture.Base64 } }
+}
+
 # ==================================================== src\window-ai.ps1 ==
 <#
     The window's AI-hulp tab. Since 25 Oct a chat session, styled the way
@@ -19248,8 +19975,15 @@ function Submit-HcStartSearch {
     Without internet the box suggests the nearest problems from the menu.
 
     The AI never runs anything itself: it picks Housecall's own checks, and
-    the fixes it names open in Problemen with the same Ja/Nee, check again
-    and undo as always.
+    the fixes it names are asked right in the chat (4 Dec, a1): "Mag
+    Housecall ...?" with Ja / Nee, then the same fix, check again and undo
+    as in Problemen. A fix that needs administrator rights still goes
+    through Problemen, since restarting as admin ends the chat.
+
+    Part 2 (4 Dec) also brought: a picture of one error window, sent only
+    after Shamil saw it (a3, src\capture.ps1); the chats kept with the visit
+    unless "Niet bewaren" (a8); what the AI cost, this visit and this month
+    (a9); and the phone checks M1-M7 when a phone is chosen in its tab (a11).
 #>
 
 function New-HcAiState {
@@ -19258,7 +19992,37 @@ function New-HcAiState {
         Busy = $false; Live = ''; LiveStart = $null; LiveBlock = $null; StopAsked = $false; Job = $null
         SendKnown = $true; ShowKnown = $false; ToNote = $true; Effort = 'medium'; NextEffort = $null; AnswerLang = $null
         Extra = @(); Editing = $null; PendingSend = $null; Slash = @(); SlashSel = 0; Ui = $null; Speech = $null
+        # a8: keep this conversation with the visit; ChatId names it there.
+        Keep = $true; ChatId = $null
+        # a3: the window list while picking, and the picture waiting to go along.
+        ShowPick = $false; PickList = @(); Pick = $null; Picture = $null; PickNote = $null
+        # Consult (4 Dec): the Denken list, and which numbered choice the keyboard is on.
+        ShowEff = $false; ChoiceKey = $null; ChoiceSel = 0
+        # The answer rows of the box the keyboard answers, and the box it last moved onto.
+        ChoiceButtons = (New-Object System.Collections.ArrayList); FocusedChoiceKey = $null
     }
+}
+
+# The phone the AI may read (a11): the one chosen in the phone tab, or $null.
+function Get-HcAiPhone {
+    $p = $script:HcWin.Ph
+    if ($p -and $p.Stage -eq 'ready' -and $p.Serial -and $p.Facts) { return [string]$p.Serial }
+    $null
+}
+
+# How the first message names that phone: no name the owner gave it.
+function Get-HcAiPhoneText {
+    $p = $script:HcWin.Ph
+    if (-not (Get-HcAiPhone)) { return $null }
+    if ($p.Facts.Android) { "Android $($p.Facts.Android)" } else { 'Android' }
+}
+
+# The credit meter's line (a9): this visit and, once the relay said it, this month.
+function Format-HcAiCost {
+    param([double]$Visit, $Month)
+    $fmt = { param([double]$d) '$' + $d.ToString('0.00', [Globalization.CultureInfo]::GetCultureInfo($(if ($script:Lang -eq 'nl') { 'nl-NL' } else { 'en-US' }))) }
+    if ($null -eq $Month) { return T 'win.ai.costVisit' (& $fmt $Visit) }
+    T 'win.ai.cost' (& $fmt $Visit) (& $fmt ([double]$Month))
 }
 
 function Start-HcAi {
@@ -19345,10 +20109,17 @@ function New-HcAiPayload {
     if (-not $Ai.Convo) {
         $known = if ($Ai.SendKnown) { @(Get-HcAiKnown $Environment) } else { @() }
         $lang = if ($Ai.AnswerLang) { $Ai.AnswerLang } else { $script:Lang }
-        return (New-HcAiFirstText $Text $known $lang)
+        # Earlier visits' AI answers go with "+ Wat Housecall al weet" too.
+        $earlier = if ($Ai.SendKnown) { @($script:HcAiEarlierChats) } else { @() }
+        $phone = Get-HcAiPhoneText
+        $Ai.PhoneTold = [bool]$phone
+        return (New-HcAiFirstText $Text $known $lang $earlier $phone)
     }
     $parts = @()
     if ($Ai.AnswerLang) { $parts += "[$($Ai.AnswerLang)]" }
+    # A phone chosen in its tab after the conversation began.
+    $phone = Get-HcAiPhoneText
+    if ($phone -and -not $Ai.PhoneTold) { $parts += "A phone or tablet is now connected to this PC: $phone. The M checks read that device."; $Ai.PhoneTold = $true }
     $parts += @($Ai.Extra | Where-Object { $_ })
     $parts += $Text
     $parts -join "`n"
@@ -19357,9 +20128,12 @@ function New-HcAiPayload {
 # The fold-open row of one check: what Housecall saw, and its finding.
 function New-HcAiTool {
     param([string]$Code, $Report)
-    $lines = @(@($Report.Results) | Select-Object -First 8 | ForEach-Object { [string]$_.Text })
-    if ($Report.FindingId) { $all = @('finding.' + $Report.FindingId) + @($Report.FindingArgs); $lines += (T @all) }
-    @{ Title = (T 'win.ai.toolTitle' $Code (T "problem.$Code")); Lines = $lines; Open = $false }
+    $results = @(@($Report.Results) | Select-Object -First 8)
+    $lines = @($results | ForEach-Object { [string]$_.Text })
+    # Each line's status, for the OK / ! / x in front of it (Consult, 4 Dec).
+    $kinds = @($results | ForEach-Object { [string]$_.Status })
+    if ($Report.FindingId) { $all = @('finding.' + $Report.FindingId) + @($Report.FindingArgs); $lines += (T @all); $kinds += 'finding' }
+    @{ Title = (T 'win.ai.toolTitle' $Code (T "problem.$Code")); Code = $Code; Lines = $lines; Kinds = $kinds; Open = $false }
 }
 
 # The last answer in the conversation, or $null.
@@ -19386,9 +20160,16 @@ function Send-HcAiText {
     $t = "$Text".Trim()
     if (-not $t -or $a.Busy -or (Test-HcBusy)) { return }
     # An edited message replaces itself and everything after it.
+    $keepChat = $null
     if ($null -ne $a.Editing) {
         $me = $a.Items[$a.Editing]
         $a.Convo = $me.Before
+        # Still the same conversation for the visit record (a8), and the
+        # phone is said again with the new message (a11).
+        $keepChat = $me.ChatId
+        $a.PhoneTold = $false
+        # The new reply's box starts fresh, without the old highlight (review 4 Dec).
+        $a.ChoiceKey = $null; $a.FocusedChoiceKey = $null; $a.ChoiceSel = 0
         while ($a.Items.Count -gt $a.Editing) { $a.Items.RemoveAt($a.Items.Count - 1) }
         $a.Editing = $null
     }
@@ -19402,15 +20183,22 @@ function Send-HcAiText {
         return
     }
     if (-not (Test-HcUnlocked)) { $a.PendingSend = $t; $a.Stage = 'code'; Update-HcAiPanel; return }
+    # A new conversation gets its own name for the visit record (a8).
+    if (-not $a.Convo) { $a.ChatId = if ($keepChat) { $keepChat } else { [guid]::NewGuid().ToString('N') } }
     $body = if ($Payload) { $Payload } else { New-HcAiPayload $a $t $w.Environment }
-    [void]$a.Items.Add(@{ Kind = 'me'; Text = $t; Before = $a.Convo; Payload = $body })
+    # The picture Shamil approved goes along with this message, once (a3).
+    $images = @()
+    $picTitle = $null
+    $picN = 0
+    if ($a.Picture) { $picN = Get-HcAiPictureCount; $images = @($a.Picture.Block); $picTitle = $a.Picture.Title; $a.Picture = $null }
+    [void]$a.Items.Add(@{ Kind = 'me'; Text = $t; Before = $a.Convo; Payload = $body; Images = $images; Picture = $picTitle; PicN = $picN; ChatId = $a.ChatId })
     $item = @{ Kind = 'ai'; Tools = @(); Busy = $true; Big = [bool]$Big }
     [void]$a.Items.Add($item)
-    Start-HcAiJob $body $item
+    Start-HcAiJob $body $item $images
 }
 
 function Start-HcAiJob {
-    param([string]$Body, [hashtable]$Item)
+    param([string]$Body, [hashtable]$Item, [object[]]$Images = @())
     $w = $script:HcWin
     $a = $w.Ai
     $a.Extra = @()
@@ -19420,7 +20208,8 @@ function Start-HcAiJob {
     $a.StopAsked = $false
     $a.Live = T 'win.ai.thinking'
     $a.LiveStart = Get-Date
-    $job = @{ Kind = 'ai'; Text = $Body; Body = @{ Token = $script:HcToken; Expires = $script:HcTokenExpires; Convo = $a.Convo; Effort = $effort }
+    $job = @{ Kind = 'ai'; Text = $Body; Body = @{ Token = $script:HcToken; Expires = $script:HcTokenExpires; Convo = $a.Convo; Effort = $effort
+                                                   Phone = (Get-HcAiPhone); Images = @($Images) }
               Seen = 0; Live = 'Update-HcAiProgress'; Done = 'Complete-HcAi'; Item = $Item }
     $a.Job = $job
     Add-HcJob $job
@@ -19438,11 +20227,19 @@ function Update-HcAiProgress {
         $last = $lines[-1]
         $running = @($lines | Where-Object { $_ -ne (T 'ai.thinking') })
         $a.Live = if ($last -eq (T 'ai.thinking') -and $running.Count) { T 'win.ai.reading' } elseif ($last -eq (T 'ai.thinking')) { T 'win.ai.thinking' }
-                  elseif ($last -match '\b([A-G]\d)\b') { T 'win.ai.checking' $Matches[1] (T "problem.$($Matches[1])") } else { $last }
+                  elseif ($last -match '\b([A-GM]\d)\b') { T 'win.ai.checking' $Matches[1] (T "problem.$($Matches[1])") } else { $last }
     }
-    if ($a.LiveBlock -and $a.LiveStart) {
-        $a.LiveBlock.Text = $a.Live + '   ' + [int]((Get-Date) - $a.LiveStart).TotalSeconds + ' s'
-    }
+    if ($a.LiveBlock -and $a.LiveStart) { $a.LiveBlock.Text = Format-HcAiSpinner $a.Live $a.LiveStart }
+}
+
+# Claude Code's waiting line: a turning star, what it does, the seconds and how to stop.
+$script:HcAiGlyphs = @(0x00B7, 0x2722, 0x2733, 0x2736, 0x273B, 0x273D, 0x273B, 0x2736, 0x2733, 0x2722)
+function Format-HcAiSpinner {
+    param([string]$Live, [datetime]$Start)
+    $ms = ((Get-Date) - $Start).TotalMilliseconds
+    $glyph = [string][char]$script:HcAiGlyphs[[int][Math]::Floor($ms / 120) % $script:HcAiGlyphs.Count]
+    $words = "$Live".TrimEnd('.', ' ', [char]0x2026)
+    "$glyph $words" + [char]0x2026 + ' (' + [int]($ms / 1000) + ' s ' + [char]0x00B7 + ' ' + (T 'win.ai.escStop') + ')'
 }
 
 function Complete-HcAi {
@@ -19455,6 +20252,11 @@ function Complete-HcAi {
     $a.Job = $null
     $a.LiveBlock = $null
     $state = @($Output | Where-Object { $_ -and $_.PSObject.Properties['Answer'] -and $_.PSObject.Properties['Convo'] }) | Select-Object -Last 1
+    # The credit meter (a9), for the whole visit: rounds before an error count too.
+    if ($state) {
+        $script:HcAiCost += [double]$state.Cost
+        if ($null -ne $state.Month) { $script:HcAiMonth = $state.Month }
+    }
     if ($a.StopAsked) {
         $a.StopAsked = $false
         $item.Text = T 'win.ai.stopped'
@@ -19486,12 +20288,16 @@ function Complete-HcAi {
             foreach ($p in @(@{ code = $answer.problem_code; fix_ids = $answer.fix_ids }) + @($answer.more_problems)) {
                 $code = [string]$p.code
                 if ($code -and $a.Reports.ContainsKey($code) -and -not @($problems | Where-Object { $_.Code -eq $code }).Count) {
-                    $problems += @{ Code = $code; FixIds = @($p.fix_ids | Where-Object { $_ } | ForEach-Object { [string]$_ }) }
+                    $ids = @($p.fix_ids | Where-Object { $_ } | ForEach-Object { [string]$_ })
+                    # a1: the fixes to ask about in the chat, one after another.
+                    $problems += @{ Code = $code; FixIds = $ids; Fixes = @(New-HcAiFixList $a.Reports[$code] $ids) }
                     Save-HcVisit $code $a.Reports[$code]
                 }
             }
             $item.Problems = $problems
             if ($a.ToNote -and -not $item.Big -and "$($answer.summary)".Trim()) { Add-HcAiNote $answer.summary; $item.Noted = $true }
+            # a8: this conversation's question and latest answer, for the visit record.
+            if (-not $item.Big) { Update-HcAiChatRecord $answer }
         }
         if (-not $state.Question -and -not $state.Answer) {
             $item.Text = if ($state.Text) { [string]$state.Text } else { T 'win.ai.noAnswer' }
@@ -19529,6 +20335,270 @@ function Open-HcAiFixes {
     Update-HcTabs
     Update-HcGroups
     Update-HcResult
+}
+
+# ------------------------------------------------- fixing in the chat (a1) --
+
+# Pure: the fixes to ask about for one problem, in the AI's order. Only
+# fixes the check itself offered (an id it made up is left out); one id can
+# stand for several (the same fix on different programs).
+function New-HcAiFixList {
+    param($Report, [string[]]$FixIds)
+    $actions = @($Report.Actions)
+    $list = @()
+    $taken = @{}
+    foreach ($id in @($FixIds | Where-Object { $_ })) {
+        for ($k = 0; $k -lt $actions.Count; $k++) {
+            if ($actions[$k].FixId -ne $id -or $taken[$k]) { continue }
+            $taken[$k] = $true
+            $list += @{ FixId = $id; Action = $actions[$k]; Label = (T ('fix.' + $id) $actions[$k].Target.Label); State = 'ask' }
+        }
+    }
+    $list
+}
+
+# The fix the chat asks about now: the first not answered yet, or $null.
+function Get-HcAiAskFix {
+    param([object[]]$Fixes)
+    @($Fixes | Where-Object { $_ -and $_.State -eq 'ask' }) | Select-Object -First 1
+}
+
+# Where a fix in the chat is found again from a button: item, problem, fix.
+function Get-HcAiFix {
+    param([hashtable]$Tag)
+    $item = $script:HcWin.Ai.Items[$Tag.Index]
+    if (-not $item) { return $null }
+    $p = @($item.Problems)[$Tag.P]
+    if (-not $p) { return $null }
+    $f = @($p.Fixes)[$Tag.F]
+    if (-not $f) { return $null }
+    @{ Item = $item; Problem = $p; Fix = $f }
+}
+
+# Ja: the same order of things as Problemen (Invoke-HcWindowFix), the fix
+# on the worker and then the check again as proof, all inside the chat.
+function Start-HcAiFix {
+    param([hashtable]$Tag)
+    $w = $script:HcWin
+    $found = Get-HcAiFix $Tag
+    # Not while the code is asked: keys there are a code, never a yes (review 4 Dec).
+    if (-not $found -or $found.Fix.State -ne 'ask' -or (Test-HcBusy) -or $w.Ai.Busy -or $w.Ai.Stage -eq 'code') { return }
+    $f = $found.Fix
+    $fix = $script:Fixes[$f.FixId]
+    # Administrator rights mean a restart of Housecall, which ends the
+    # chat: that one goes through Problemen, as before.
+    if ($fix.Admin -and -not $script:IsAdmin -and -not $script:DryRun) { $f.State = 'admin'; Update-HcAiPanel; return }
+    if ($script:DryRun) { $f.State = 'dry'; Update-HcAiPanel; return }
+    $f.State = 'running'
+    $code = $found.Problem.Code
+    Add-HcJob @{ Kind = 'fix'; FixId = $f.FixId; Target = $f.Action.Target; Code = $code; Text = (Get-HcAiCheckInput $code)
+                 Fix = $f; Done = 'Complete-HcAiFix' }
+    Update-HcAiPanel
+    Update-HcSide
+}
+
+# What the chat tells the AI after a fix, without the owner's own name for
+# the phone: checks run outside an AI turn do use that name (4 Dec, Hawk).
+function Add-HcAiExtra {
+    param([string]$Text)
+    $p = $script:HcWin.Ph
+    $name = if ($p -and $p.Facts) { "$($p.Facts.Name)" } else { '' }
+    if ($name) { $Text = $Text.Replace($name, 'the phone') }
+    $script:HcWin.Ai.Extra += $Text
+}
+
+# What a check of this problem needs again: the address for A3/A4, the phone for M.
+function Get-HcAiCheckInput {
+    param([string]$Code)
+    if ($Code -like 'M*') { return (Get-HcAiPhone) }
+    $script:HcWin.Inputs[$Code]
+}
+
+function Complete-HcAiFix {
+    param([hashtable]$Job, [object[]]$Output, [string]$ErrorText, [string[]]$Info)
+    $w = $script:HcWin
+    $f = $Job.Fix
+    if ($ErrorText) {
+        $f.State = 'failed'
+        $f.Error = T 'fix.failed' $ErrorText
+        # Not the error text itself: it can hold paths with the user's name.
+        Add-HcAiExtra "Shamil tried the fix '$($f.Label)' ($($f.FixId)) from the chat; it failed."
+        Update-HcAiPanel
+        Update-HcSide
+        return
+    }
+    $fix = $script:Fixes[$f.FixId]
+    $f.Done = T ('fix.' + $f.FixId + '.done') $f.Action.Target.Label
+    if (-not $fix.NoLog) { $f.Change = Add-HcChange $f.FixId $f.Action.Target $f.Done }
+    $f.Info = @($Info)
+    if (-not $w.Environment.Online) { Add-HcJob @{ Kind = 'online'; Done = 'Complete-HcOnline' } }
+    # Restart, debugging off, the ADB download: the phone tab reads the
+    # device again (as its own buttons do), and a check now would only say
+    # "no phone". The AI hears that the phone may be gone.
+    if ($f.FixId -in @('phoneRestart', 'phoneDebugOff', 'getAdb')) {
+        $f.State = 'done'
+        $f.Proof = T 'win.ai.fixPhoneReload'
+        $f.ProofOk = $true
+        $w.Ai.PhoneTold = $false
+        Add-HcAiExtra "Shamil ran the fix '$($f.Label)' ($($f.FixId)) from the chat. The phone is read again and may no longer be connected; do not run M checks unless a later message says a phone is connected."
+        Start-HcPhoneLoad
+        Update-HcAiPanel
+        Update-HcSide
+        return
+    }
+    $f.State = 'checking'
+    Add-HcJob @{ Kind = 'check'; Code = $Job.Code; Text = $Job.Text; Fix = $f; Done = 'Complete-HcAiProof' }
+    Update-HcAiPanel
+    Update-HcSide
+}
+
+# The check again after a fix: the proof, and the AI hears of it with the next message.
+function Complete-HcAiProof {
+    param([hashtable]$Job, [object[]]$Output, [string]$ErrorText, [string[]]$Info)
+    $w = $script:HcWin
+    $a = $w.Ai
+    $f = $Job.Fix
+    $f.State = 'done'
+    $report = Get-HcJobReport $Output
+    if ($ErrorText -or -not $report) {
+        $f.Proof = T 'win.ai.fixProofNone'
+        Add-HcAiExtra "Shamil ran the fix '$($f.Label)' ($($f.FixId)) from the chat. The check afterwards could not run."
+    } else {
+        $code = $Job.Code
+        $w.Reports[$code] = $report
+        $a.Reports[$code] = $report
+        # Problemen on that same problem shows the fresh result too.
+        if ($code -eq $w.Code) { $w.Report = $report; if ($w.Tab -eq 'problems') { Update-HcResult } }
+        Save-HcVisit $code $report
+        $level = Get-HcReportLevel $report
+        $f.ProofOk = $level -eq 'ok'
+        $f.Proof = if ($f.ProofOk) { T 'win.ai.fixProofOk' } else {
+            $still = @($report.Results | Where-Object { $_.Status -eq $level } | ForEach-Object { [string]$_.Text }) | Select-Object -First 1
+            T 'win.ai.fixProofNot' $(if ($still) { $still } else { T "problem.$code" })
+        }
+        Add-HcAiExtra "Shamil ran the fix '$($f.Label)' ($($f.FixId)) from the chat. Fresh check of ${code}:`n$(Format-HcReportForAi $report)"
+    }
+    Update-HcAiPanel
+    Update-HcSide
+}
+
+# Terugdraaien on a fix made from the chat: Housecall's own undo.
+function Start-HcAiUndo {
+    param([hashtable]$Tag)
+    $found = Get-HcAiFix $Tag
+    if (-not $found -or (Test-HcBusy)) { return }
+    $f = $found.Fix
+    $c = $f.Change
+    if (-not $c -or $c.State -ne 'active' -or -not $script:Fixes[$f.FixId].Undo) { return }
+    if (Test-HcChangeBlocked $c @($script:HcChangeLog)) { $f.UndoNote = T 'win.ai.undoBlocked'; Update-HcAiPanel; return }
+    $f.State = 'undoing'
+    Add-HcJob @{ Kind = 'undo'; FixId = $c.FixId; Target = $c.Target; Change = $c; Fix = $f; Done = 'Complete-HcAiUndo' }
+    Update-HcAiPanel
+    Update-HcSide
+}
+
+function Complete-HcAiUndo {
+    param([hashtable]$Job, [object[]]$Output, [string]$ErrorText, [string[]]$Info)
+    $f = $Job.Fix
+    if ($ErrorText) {
+        $f.State = 'done'
+        $f.UndoNote = T 'undo.failed' $f.Change.Label
+    } else {
+        Set-HcChangeUndone $f.Change
+        $f.State = 'undone'
+        Add-HcAiExtra "Shamil undid the fix '$($f.Label)' ($($f.FixId)) again."
+    }
+    Update-HcAiPanel
+    Update-HcSide
+}
+
+# ------------------------------------------------- kept with the visit (a8) --
+
+# This conversation's record in $HcAiChats: its first question and the
+# latest answer. "Niet bewaren" takes it out again.
+function Update-HcAiChatRecord {
+    param($Answer)
+    $a = $script:HcWin.Ai
+    if (-not $a.ChatId) { return }
+    $old = @($script:HcAiChats | Where-Object { $_.Id -eq $a.ChatId })
+    foreach ($o in $old) { $script:HcAiChats.Remove($o) }
+    if (-not $a.Keep) { return }
+    $first = @($a.Items | Where-Object { $_.Kind -eq 'me' -and $_.ChatId -eq $a.ChatId -and $_.Payload }) | Select-Object -First 1
+    if (-not $first -or -not "$($Answer.summary)".Trim()) { return }
+    $record = New-HcAiChatRecord ([string]$first.Text) $Answer
+    $record.Id = $a.ChatId
+    [void]$script:HcAiChats.Add($record)
+}
+
+# The switch: off takes this conversation out at once, on puts its last answer back.
+function Switch-HcAiKeep {
+    $a = $script:HcWin.Ai
+    $a.Keep = -not $a.Keep
+    $last = Get-HcAiLastAnswer $a
+    if ($a.ChatId -and $last) { Update-HcAiChatRecord $last }
+    elseif (-not $a.Keep -and $a.ChatId) { foreach ($o in @($script:HcAiChats | Where-Object { $_.Id -eq $a.ChatId })) { $script:HcAiChats.Remove($o) } }
+    Update-HcAiDock
+}
+
+# ------------------------------------------- a picture of a window (a3) --
+
+# "Foutvenster": the open windows to pick from (read on this thread: quick).
+# Pictures already in this conversation: the relay takes three at most.
+function Get-HcAiPictureCount {
+    $a = $script:HcWin.Ai
+    # Not @($_.Images).Count: that is 1 for a line without pictures (a "/" command).
+    @($a.Items | Where-Object { $_.Kind -eq 'me' -and @($_.Images | Where-Object { $_ }).Count }).Count + $(if ($a.Picture) { 1 } else { 0 })
+}
+
+function Open-HcAiPick {
+    $a = $script:HcWin.Ai
+    if ($a.ShowPick) { Close-HcAiPick; return }
+    if ((Get-HcAiPictureCount) -ge 3) {
+        [void]$a.Items.Add(@{ Kind = 'ai'; Tools = @(); Text = (T 'win.ai.pickMax') })
+        Update-HcAiPanel
+        return
+    }
+    $a.ShowPick = $true
+    $a.Pick = $null
+    $a.PickNote = $null
+    try { $a.PickList = @(Get-HcCaptureWindows) } catch { $a.PickList = @() }
+    Update-HcAiDock
+}
+
+function Close-HcAiPick {
+    $a = $script:HcWin.Ai
+    $a.ShowPick = $false
+    $a.Pick = $null
+    $a.PickList = @()
+    $a.PickNote = $null
+    Update-HcAiDock
+}
+
+# One window picked: its picture, shown first. Nothing goes out yet.
+function Invoke-HcAiPickWindow {
+    param([int]$Index)
+    $a = $script:HcWin.Ai
+    $win = @($a.PickList)[$Index]
+    if (-not $win) { return }
+    $pic = $null
+    try { $pic = Get-HcWindowPicture -Hwnd $win.Hwnd } catch { $pic = $null }
+    if (-not $pic) { $a.PickNote = T 'win.ai.pickFailed'; $a.Pick = $null }
+    else { $a.Pick = @{ Picture = $pic; Title = [string]$win.Title; Program = [string]$win.ProcessName }; $a.PickNote = $null }
+    Update-HcAiDock
+}
+
+# Shamil's OK: the picture waits in the box and goes with the next message.
+function Confirm-HcAiPick {
+    $a = $script:HcWin.Ai
+    if (-not $a.Pick) { return }
+    $block = New-HcImageBlock -Picture $a.Pick.Picture
+    if (-not $block) { $a.PickNote = T 'win.ai.pickFailed'; Update-HcAiDock; return }
+    $a.Picture = @{ Block = $block; Title = $a.Pick.Title; Preview = $a.Pick.Picture.Preview }
+    $a.ShowPick = $false
+    $a.Pick = $null
+    $a.PickList = @()
+    Update-HcAiDock
+    [void]$a.Ui.Box.Focus()
 }
 
 # ------------------------------------------------------------ commands --
@@ -19644,7 +20714,9 @@ function Add-HcAiEarlier {
         $l = Format-HcVisitLine $_
         $codes = @($_.problems | ForEach-Object { $_.code }) -join ', '
         if ($codes) { $l += ': ' + $codes }
-        $l })
+        $l
+        # What the AI said then (a8).
+        foreach ($c in @($_.ai_chats | Where-Object { $_ })) { (T 'win.ai.earlierChat') + ' ' + (Format-HcAiChatLine $c) } })
     [void]$a.Items.Add(@{ Kind = 'ai'; Tools = @(); Text = $(if ($lines.Count) { T 'win.ai.earlier' } else { T 'win.ai.earlierNone' }); Lines = $lines })
 }
 
@@ -19671,7 +20743,7 @@ function Reset-HcAi {
     try { if ($old.Speech) { $old.Speech.SpeakAsyncCancelAll() } } catch { }
     $new = New-HcAiState
     # The box and the switches stay as they were.
-    foreach ($k in @('Ui', 'SendKnown', 'ToNote', 'Effort', 'Speech')) { $new[$k] = $old[$k] }
+    foreach ($k in @('Ui', 'SendKnown', 'ToNote', 'Effort', 'Speech', 'Keep')) { $new[$k] = $old[$k] }
     $w.Ai = $new
     Start-HcAi
     if ($new.Ui) { $new.Ui.Box.Text = '' }
@@ -19689,26 +20761,272 @@ function Resume-HcAiAfterUnlock {
 
 # ------------------------------------------------------------- painting --
 
+<#
+    Consult (4 Dec): the conversation is written like Claude Code in a
+    terminal (monospace, "> " before Shamil's words, a dot per step with its
+    result under an elbow, the Ja/Nee box with numbered choices), the box at
+    the bottom like Claude Desktop (a rounded composer with +, pills, the
+    Denken choice and a round send button). Two versions, white and black:
+    the T* brushes follow the window's light/dark theme (window.ps1).
+#>
+
+$script:HcMono = 'Cascadia Mono, Consolas, Courier New'
+$script:HcAiDot = [string][char]0x25CF
+$script:HcAiElbow = [string][char]0x23BF
+$script:HcAiCaret = [string][char]0x276F
+
 # The house mark of the AI's replies, drawn like the window's own logo.
 function New-HcAiMark {
     param([double]$Size = 26)
     $xaml = '<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="{0}" Height="{0}"><Canvas Width="64" Height="64">' -f $Size
-    $xaml += '<Path Data="M6,33 L28,14 L50,33" Stroke="{DynamicResource Text}" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>'
-    $xaml += '<Path Data="M13,31 V54 A3,3 0 0 0 16,57 H40 A3,3 0 0 0 43,54 V31" Stroke="{DynamicResource Text}" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>'
-    $xaml += '<Rectangle Canvas.Left="23" Canvas.Top="41" Width="10" Height="16" RadiusX="2" RadiusY="2" Fill="{DynamicResource Text}"/>'
+    $xaml += '<Path Data="M6,33 L28,14 L50,33" Stroke="{DynamicResource TStrong}" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>'
+    $xaml += '<Path Data="M13,31 V54 A3,3 0 0 0 16,57 H40 A3,3 0 0 0 43,54 V31" Stroke="{DynamicResource TStrong}" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>'
+    $xaml += '<Rectangle Canvas.Left="23" Canvas.Top="41" Width="10" Height="16" RadiusX="2" RadiusY="2" Fill="{DynamicResource TStrong}"/>'
     $xaml += '<Path Data="M46,16 A8,8 0 0 1 52,22" Stroke="{DynamicResource Hi}" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>'
     $xaml += '<Path Data="M47,7.5 A16,16 0 0 1 60.5,21" Stroke="{DynamicResource Hi}" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox>'
     [Windows.Markup.XamlReader]::Parse($xaml)
 }
 
-# The AI's words: a reading font, a little larger, like a chat session.
-function New-HcAiText {
-    param([string]$Text, [double]$Size = 16, [string]$Brush = 'Text', [switch]$Bold, [double[]]$Margin = @(0, 0, 0, 8))
-    $t = New-HcText $Text $Size $Brush -Bold:$Bold -Margin $Margin
-    $t.FontFamily = New-Object Windows.Media.FontFamily('Georgia')
-    $t.LineHeight = $Size * 1.5
+# One coloured piece of a terminal line.
+function New-HcRun {
+    param([string]$Text, [string]$Brush = 'TFg', [switch]$Bold)
+    $r = New-Object Windows.Documents.Run($Text)
+    $r.SetResourceReference([Windows.Documents.TextElement]::ForegroundProperty, $Brush)
+    if ($Bold) { $r.FontWeight = [Windows.FontWeights]::Bold }
+    $r
+}
+
+# A terminal line: monospace, wrapping, made of runs (a plain string is TFg).
+function New-HcTermText {
+    param([object[]]$Runs, [double]$Size = 14, [double[]]$Margin = @(0, 0, 0, 0))
+    $t = New-Object Windows.Controls.TextBlock
+    $t.FontFamily = New-Object Windows.Media.FontFamily($script:HcMono)
+    $t.FontSize = $Size
+    $t.LineHeight = [Math]::Round($Size * 1.55)
+    $t.TextWrapping = 'Wrap'
+    $t.Margin = New-HcThickness $Margin
+    $t.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'TFg')
+    foreach ($r in @($Runs)) {
+        if ($null -eq $r) { continue }
+        if ($r -is [string]) { $r = New-HcRun $r }
+        [void]$t.Inlines.Add($r)
+    }
     $t
 }
+
+# A grid with a narrow first column (the dot or the elbow) and the rest.
+function New-HcTermGrid {
+    param([double]$First = 22)
+    $g = New-Object Windows.Controls.Grid
+    $c1 = New-Object Windows.Controls.ColumnDefinition
+    $c1.Width = New-Object Windows.GridLength($First)
+    $c2 = New-Object Windows.Controls.ColumnDefinition
+    $c2.Width = New-Object Windows.GridLength(1, [Windows.GridUnitType]::Star)
+    [void]$g.ColumnDefinitions.Add($c1)
+    [void]$g.ColumnDefinitions.Add($c2)
+    $g
+}
+
+# A step: the dot in its colour, then the head and anything under it.
+function New-HcTermStep {
+    param([object[]]$Head, [string]$DotBrush = 'TOk', [object[]]$Below = @(), [double[]]$Margin = @(0, 0, 0, 12))
+    $g = New-HcTermGrid
+    $g.Margin = New-HcThickness $Margin
+    [void]$g.Children.Add((New-HcTermText @((New-HcRun $script:HcAiDot $DotBrush))))
+    $body = New-Object Windows.Controls.StackPanel
+    [Windows.Controls.Grid]::SetColumn($body, 1)
+    [void]$body.Children.Add((New-HcTermText $Head))
+    foreach ($b in @($Below)) { if ($b) { [void]$body.Children.Add($b) } }
+    [void]$g.Children.Add($body)
+    $g
+}
+
+# A line under a step: the elbow before the first, then the text (or a control).
+function New-HcTermResult {
+    param([object]$Content, [switch]$First)
+    $g = New-HcTermGrid
+    [void]$g.Children.Add((New-HcTermText @((New-HcRun $(if ($First) { $script:HcAiElbow } else { '' }) 'TDim'))))
+    if ($Content -is [Windows.UIElement]) { $c = $Content } else { $c = New-HcTermText @($Content) }
+    [Windows.Controls.Grid]::SetColumn($c, 1)
+    [void]$g.Children.Add($c)
+    $g
+}
+
+# A check line's status as the short mark in front of it.
+function Get-HcAiMark {
+    param([string]$Kind)
+    switch ($Kind) {
+        'ok'      { return @('OK  ', 'TOk') }
+        'warn'    { return @('!   ', 'TWarn') }
+        'problem' { return @(([string][char]0x2717 + '   '), 'TBad') }
+        'tip'     { return @('TIP ', 'THi') }
+        'finding' { return @('=>  ', 'THi') }
+        default   { return @('    ', 'TDim') }
+    }
+}
+
+# A small button in a terminal line (Terugdraaien, Bekijken): orange outline.
+function New-HcTermAction {
+    param([string]$Text, [hashtable]$Tag)
+    $b = New-HcButton $Text $Tag 'HcTermPill'
+    $b.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'THi')
+    $b.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty, 'THi')
+    $b.HorizontalAlignment = 'Left'
+    $b.Margin = New-HcThickness @(0, 4, 8, 2)
+    $b.MinHeight = 28
+    $b.Padding = New-HcThickness @(10, 1, 10, 1)
+    $b
+}
+
+# ----- the box with numbered choices: a fix (Ja / Nee) or a question back
+
+# Which choice the keyboard answers now: the question of the last reply, or
+# its first fix still waiting for Ja or Nee. $null when there is none.
+function Get-HcAiChoice {
+    $a = $script:HcWin.Ai
+    for ($i = $a.Items.Count - 1; $i -ge 0; $i--) {
+        $it = $a.Items[$i]
+        if ($it.Kind -ne 'ai') { continue }
+        if ($it.Question -and -not $it.Answered) { return @{ Key = "q$i"; Kind = 'question'; Options = @($it.Options); Count = @($it.Options).Count } }
+        $ps = @($it.Problems)
+        for ($p = 0; $p -lt $ps.Count; $p++) {
+            $fx = @($ps[$p].Fixes)
+            for ($f = 0; $f -lt $fx.Count; $f++) {
+                if ($fx[$f] -and $fx[$f].State -eq 'ask') { return @{ Key = "f$i-$p-$f"; Kind = 'fix'; Tag = @{ Index = $i; P = $p; F = $f }; Count = 2 } }
+            }
+        }
+        return $null
+    }
+    $null
+}
+
+# The highlighted choice of a box, or -1 when the keyboard is not on it.
+function Get-HcAiChoiceSel {
+    param([string]$Key)
+    $a = $script:HcWin.Ai
+    $c = Get-HcAiChoice
+    if (-not $c -or $c.Key -ne $Key) { return -1 }
+    if ($a.ChoiceKey -ne $Key) { $a.ChoiceKey = $Key; $a.ChoiceSel = 0 }
+    [int]$a.ChoiceSel
+}
+
+function Select-HcAiChoice {
+    param([hashtable]$Choice, [int]$I)
+    if ($Choice.Kind -eq 'fix') {
+        if ($I -eq 0) { Start-HcAiFix $Choice.Tag } else { [void](Invoke-HcAiClick (@{ Do = 'aiFixNo' } + $Choice.Tag)) }
+    } else {
+        Send-HcAiText ([string]$Choice.Options[$I])
+    }
+}
+
+function New-HcAiAskBox {
+    param([string]$Title, [string]$What, [object[]]$Options, [string]$Key, [string]$Hint, [bool]$Enabled = $true)
+    $box = New-Object Windows.Controls.Border
+    $box.BorderThickness = New-HcThickness @(1, 1, 1, 1)
+    $box.CornerRadius = New-Object Windows.CornerRadius(8)
+    $box.Padding = New-HcThickness @(14, 10, 14, 8)
+    $box.Margin = New-HcThickness @(0, 2, 0, 12)
+    $box.MaxWidth = 860
+    $box.HorizontalAlignment = 'Left'
+    $box.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, $(if ($Enabled) { 'THi' } else { 'TLine' }))
+    $stack = New-Object Windows.Controls.StackPanel
+    [void]$stack.Children.Add((New-HcTermText @((New-HcRun $Title 'TStrong' -Bold))))
+    if ($What) { [void]$stack.Children.Add((New-HcTermText @((New-HcRun $What 'TFg')) -Margin @(2, 2, 0, 4))) }
+    $sel = Get-HcAiChoiceSel $Key
+    $current = $sel -ge 0
+    for ($i = 0; $i -lt $Options.Count; $i++) {
+        $o = $Options[$i]
+        $on = $i -eq $sel
+        $caret = New-HcRun $(if ($on) { $script:HcAiCaret + ' ' } else { '  ' }) 'THi'
+        $label = New-HcRun ("$($i + 1). " + $o.Text) $(if ($on) { 'TStrong' } else { 'TFg' })
+        $tag = @{} + $o.Tag
+        if ($current) { $tag.ChoiceIndex = $i; $tag.ChoiceKey = $Key }
+        $b = New-HcButton (New-HcTermText @($caret, $label)) $tag 'HcTermOpt'
+        $b.HorizontalAlignment = 'Stretch'
+        if ($on) { $b.SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'TSel') }
+        $b.IsEnabled = $Enabled
+        if ($current) {
+            # The box the keyboard answers: its rows are kept so the arrows
+            # recolour them, and the row the keyboard lands on is the chosen one.
+            [void]$script:HcWin.Ai.ChoiceButtons.Add(@{ Button = $b; Caret = $caret; Label = $label })
+            $b.Add_GotKeyboardFocus({ try { Set-HcAiChoiceRow ([int]$this.Tag.ChoiceIndex) } catch { } })
+        }
+        [void]$stack.Children.Add($b)
+    }
+    if ($Hint) { [void]$stack.Children.Add((New-HcTermText @((New-HcRun $Hint 'TDim')) 12.5 -Margin @(0, 4, 0, 0))) }
+    $box.Child = $stack
+    $box
+}
+
+# The keys of the Consult tab, from the window: Esc stops the AI or closes a
+# list; 1, 2 ..., the arrows and Enter answer the box in the thread (not
+# while something is typed in the box at the bottom).
+function Invoke-HcAiWindowKey {
+    param($E)
+    # A key must never end the window mid-visit (review 4 Dec): anything that
+    # goes wrong here is dropped, like a click in Invoke-HcClick.
+    try { Invoke-HcAiWindowKeyCore $E } catch { }
+}
+
+function Invoke-HcAiWindowKeyCore {
+    param($E)
+    $a = $script:HcWin.Ai
+    if ($E.Key -eq 'Escape') {
+        if ($a.Busy) { $E.Handled = $true; Stop-HcAi; return }
+        if ($a.ShowPick -or $a.ShowEff -or $a.ShowKnown) { $E.Handled = $true; $a.ShowEff = $false; $a.ShowKnown = $false; Close-HcAiPick; return }
+        return
+    }
+    # Only with the keyboard ON the box's own answers (it moves there when the
+    # box appears), and no Shift or Ctrl: a digit typed in the code boxes or
+    # in the box at the bottom, or Enter on another button, never answers it
+    # (review 4 Dec: a "1" in the Authenticator code ran a fix).
+    if ((Get-HcAiModifiers) -ne [Windows.Input.ModifierKeys]::None) { return }
+    $focused = Get-HcAiFocused
+    if (-not ($focused -is [Windows.Controls.Button] -and $focused.Tag -is [hashtable] -and $null -ne $focused.Tag.ChoiceIndex)) { return }
+    if ($a.Busy -or (Test-HcBusy) -or $a.Stage -eq 'code') { return }
+    $c = Get-HcAiChoice
+    if (-not $c -or $c.Count -lt 1 -or $focused.Tag.ChoiceKey -ne $c.Key) { return }
+    $key = [string]$E.Key
+    if ($key -match '^(D|NumPad)(\d)$') {
+        $n = [int]$Matches[2]
+        if ($n -ge 1 -and $n -le $c.Count) { $E.Handled = $true; Select-HcAiChoice $c ($n - 1) }
+        return
+    }
+    $buttons = @($a.ChoiceButtons)
+    switch ($key) {
+        { $_ -in @('Down', 'Up') } {
+            $E.Handled = $true
+            if (-not $buttons.Count) { return }
+            $step = if ($key -eq 'Down') { 1 } else { -1 }
+            $next = ([int]$focused.Tag.ChoiceIndex + $step + $buttons.Count) % $buttons.Count
+            # Only the rows are recoloured (no repaint of the thread, no jump to the end).
+            [void]$buttons[$next].Button.Focus()
+        }
+        'Return' { $E.Handled = $true; Select-HcAiChoice $c ([int]$focused.Tag.ChoiceIndex) }
+    }
+}
+
+# Where the keyboard is and which modifier keys are held: two small seams,
+# so the tests can put the keyboard on a box (a hidden window has no focus).
+function Get-HcAiFocused { [Windows.Input.Keyboard]::FocusedElement }
+function Get-HcAiModifiers { [Windows.Input.Keyboard]::Modifiers }
+
+# The highlighted row of the box the keyboard is on: the caret and colours.
+function Set-HcAiChoiceRow {
+    param([int]$Index)
+    $a = $script:HcWin.Ai
+    $a.ChoiceSel = $Index
+    $rows = @($a.ChoiceButtons)
+    for ($i = 0; $i -lt $rows.Count; $i++) {
+        $r = $rows[$i]
+        $on = $i -eq $Index
+        $r.Caret.Text = if ($on) { $script:HcAiCaret + ' ' } else { '  ' }
+        $r.Label.SetResourceReference([Windows.Documents.TextElement]::ForegroundProperty, $(if ($on) { 'TStrong' } else { 'TFg' }))
+        if ($on) { $r.Button.SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'TSel') } else { $r.Button.Background = [Windows.Media.Brushes]::Transparent }
+    }
+}
+
+# ----- the thread
 
 function Update-HcAiPanel {
     $w = $script:HcWin
@@ -19719,40 +21037,59 @@ function Update-HcAiPanel {
     # Online again, or unlocked from another tab: the stage follows.
     if ($a.Stage -in @('offline', 'chat') -or ($a.Stage -eq 'code' -and (Test-HcUnlocked))) { Start-HcAi }
     $thread.Children.Clear()
+    $a.ChoiceButtons = New-Object System.Collections.ArrayList
     $add = { param($element) [void]$thread.Children.Add($element) }
 
     if ($a.Items.Count) {
+        # The top line, like Claude Desktop: the tab's name, then "Nieuw gesprek".
         $top = New-Object Windows.Controls.DockPanel
-        $top.Margin = New-HcThickness @(0, 0, 0, 10)
-        $new = New-HcButton (T 'win.ai.new') @{ Do = 'aiNew' }
+        $top.Margin = New-HcThickness @(0, 0, 0, 14)
+        $new = New-HcButton (T 'win.ai.new') @{ Do = 'aiNew' } 'HcTermPill'
+        $new.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TFg')
         $new.IsEnabled = -not $a.Busy
         [Windows.Controls.DockPanel]::SetDock($new, 'Right')
         [void]$top.Children.Add($new)
-        [void]$top.Children.Add((New-HcText (T 'win.tab.ai') 14 'Soft' -Bold -Margin @(0, 9, 0, 0)))
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Margin = New-HcThickness @(0, 7, 0, 0)
+        $title.FontSize = 15
+        [void]$title.Inlines.Add((New-HcRun (T 'win.tab.ai') 'TStrong' -Bold))
+        [void]$title.Inlines.Add((New-HcRun ('   ' + (T 'win.ai.via')) 'TDim'))
+        [void]$top.Children.Add($title)
         & $add $top
     }
     if ($a.Stage -eq 'code') { & $add (New-HcCodeBox 'ai' (T 'win.ai.codeIntro')) }
 
     if (-not $a.Items.Count) {
-        # The welcome: the mark, one question, examples to click.
+        # The start screen, like Claude Desktop: the mark, a greeting, examples.
         $hello = New-Object Windows.Controls.StackPanel
         $hello.HorizontalAlignment = 'Center'
         $hello.Margin = New-HcThickness @(0, 70, 0, 20)
-        $row = New-Object Windows.Controls.StackPanel
-        $row.Orientation = 'Horizontal'
-        $row.HorizontalAlignment = 'Center'
-        $mark = New-HcAiMark 38
-        $mark.Margin = New-HcThickness @(0, 4, 14, 0)
-        [void]$row.Children.Add($mark)
-        $title = New-HcAiText (T 'win.ai.welcome') 30 -Margin @(0, 0, 0, 0)
-        [void]$row.Children.Add($title)
-        [void]$hello.Children.Add($row)
-        if ($a.Stage -eq 'offline') { [void]$hello.Children.Add((New-HcText (T 'win.ai.offlineHint') 14 'Soft' -Margin @(0, 14, 0, 0))) }
+        $mark = New-HcAiMark 44
+        $mark.HorizontalAlignment = 'Center'
+        [void]$hello.Children.Add($mark)
+        $brand = New-HcText (T 'win.ai.brand') 14 'TDim' -Margin @(0, 10, 0, 2)
+        $brand.HorizontalAlignment = 'Center'
+        [void]$hello.Children.Add($brand)
+        $title = New-HcText (T 'win.ai.welcome') 30 'TStrong' -Margin @(0, 0, 0, 0)
+        $title.FontFamily = New-Object Windows.Media.FontFamily('Georgia')
+        $title.HorizontalAlignment = 'Center'
+        $title.TextAlignment = 'Center'
+        [void]$hello.Children.Add($title)
+        if ($a.Stage -eq 'offline') {
+            $off = New-HcText (T 'win.ai.offlineHint') 14 'TDim' -Margin @(0, 14, 0, 0)
+            $off.HorizontalAlignment = 'Center'
+            [void]$hello.Children.Add($off)
+        }
         $chips = New-Object Windows.Controls.WrapPanel
         $chips.HorizontalAlignment = 'Center'
         $chips.Margin = New-HcThickness @(0, 22, 0, 0)
         foreach ($e in @((T 'win.ai.example') -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
-            [void]$chips.Children.Add((New-HcChip $e @{ Do = 'aiExample'; Text = $e }))
+            $chip = New-HcButton $e @{ Do = 'aiExample'; Text = $e } 'HcTermPill'
+            $chip.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TFg')
+            $chip.FontWeight = [Windows.FontWeights]::Normal
+            $chip.FontSize = 14
+            $chip.Padding = New-HcThickness @(14, 6, 14, 6)
+            [void]$chips.Children.Add($chip)
         }
         [void]$hello.Children.Add($chips)
         & $add $hello
@@ -19768,98 +21105,104 @@ function Update-HcAiPanel {
     Update-HcAiDock
     $scroll = $w.Window.FindName('AiScroll')
     if ($scroll) { $scroll.UpdateLayout(); $scroll.ScrollToEnd() }
+    # A new box with choices: the keyboard moves onto it, once (like Claude
+    # Code), unless something is being typed in the box at the bottom.
+    $c = Get-HcAiChoice
+    if ($c -and $a.ChoiceButtons.Count -and $a.FocusedChoiceKey -ne $c.Key -and -not $a.Busy -and $a.Stage -ne 'code' -and -not ($a.Ui -and "$($a.Ui.Box.Text)".Trim())) {
+        $row = $a.ChoiceButtons[[Math]::Min([Math]::Max(0, [int]$a.ChoiceSel), $a.ChoiceButtons.Count - 1)]
+        # Remembered only when the keyboard really got there (not on a hidden
+        # tab), so it is tried again when the tab is opened.
+        $moved = $false
+        try { $moved = [bool]$row.Button.Focus() } catch { }
+        if ($moved) { $a.FocusedChoiceKey = $c.Key }
+    }
 }
 
-# The technician's message: a soft bubble on the right; the last one can be edited.
+# Shamil's message: "> " and his words on a soft bar; the last one can be edited.
 function New-HcAiMine {
     param([hashtable]$Item, [int]$Index, [bool]$CanEdit)
     $stack = New-Object Windows.Controls.StackPanel
-    $stack.HorizontalAlignment = 'Right'
-    $stack.Margin = New-HcThickness @(80, 4, 0, 12)
-    $bubble = New-Object Windows.Controls.Border
-    $bubble.CornerRadius = New-Object Windows.CornerRadius(18)
-    $bubble.Padding = New-HcThickness @(16, 10, 16, 10)
-    $bubble.HorizontalAlignment = 'Right'
-    $bubble.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'Side')
-    $bubble.Child = New-HcText $Item.Text 15.5 'Text' -Margin @(0, 0, 0, 0)
-    [void]$stack.Children.Add($bubble)
+    $stack.Margin = New-HcThickness @(0, 2, 0, 12)
+    $bar = New-Object Windows.Controls.Border
+    $bar.CornerRadius = New-Object Windows.CornerRadius(4)
+    $bar.Padding = New-HcThickness @(10, 3, 10, 3)
+    $bar.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'TUser')
+    $runs = @((New-HcRun '> ' 'TDim'))
+    # The window whose picture went along (a3); the picture itself is not shown again.
+    if ($Item.Picture) { $runs += (New-HcRun ('[' + (T 'win.ai.pictureTag' $(if ($Item.PicN) { $Item.PicN } else { 1 }) $Item.Picture) + '] ') 'THi') }
+    $runs += (New-HcRun ([string]$Item.Text) 'TStrong')
+    $bar.Child = New-HcTermText $runs
+    [void]$stack.Children.Add($bar)
     if ($CanEdit -and $Item.Payload) {
         $edit = New-HcButton (T 'win.ai.edit') @{ Do = 'aiEdit'; Index = $Index } 'HcQuiet'
+        $edit.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TDim')
         $edit.HorizontalAlignment = 'Right'
         [void]$stack.Children.Add($edit)
     }
     $stack
 }
 
-# The AI's reply: the mark, then plain text, check rows, a question with
-# answers, the problems with their buttons, steps and next questions.
+# The AI's reply: the checks it ran, its words, a question with numbered
+# answers, the problems with their fixes as Ja/Nee boxes, steps and next questions.
 function New-HcAiReply {
     param([hashtable]$Item, [int]$Index, [bool]$IsLast)
     $a = $script:HcWin.Ai
-    $row = New-Object Windows.Controls.DockPanel
-    $row.Margin = New-HcThickness @(0, 4, 0, 16)
-    $mark = New-HcAiMark 26
-    $mark.VerticalAlignment = 'Top'
-    $mark.Margin = New-HcThickness @(0, 2, 14, 0)
-    [Windows.Controls.DockPanel]::SetDock($mark, 'Left')
-    [void]$row.Children.Add($mark)
     $body = New-Object Windows.Controls.StackPanel
-    [void]$row.Children.Add($body)
+    $body.Margin = New-HcThickness @(0, 0, 0, 6)
     $put = { param($element) [void]$body.Children.Add($element) }
 
     for ($t = 0; $t -lt @($Item.Tools).Count; $t++) {
         $tool = $Item.Tools[$t]
-        $box = New-Object Windows.Controls.Border
-        $box.CornerRadius = New-Object Windows.CornerRadius(10)
-        $box.BorderThickness = New-HcThickness @(1, 1, 1, 1)
-        $box.Margin = New-HcThickness @(0, 0, 0, 8)
-        $box.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'Panel')
-        $box.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'Line')
-        $inner = New-Object Windows.Controls.StackPanel
-        $arrow = if ($tool.Open) { [string][char]0x25BE } else { [string][char]0x25B8 }
-        $head = New-HcButton ($arrow + '  ' + $tool.Title) @{ Do = 'aiTool'; Index = $Index; Tool = $t } 'HcQuiet'
-        $head.HorizontalAlignment = 'Stretch'
-        $head.Padding = New-HcThickness @(10, 6, 10, 6)
-        [void]$inner.Children.Add($head)
-        if ($tool.Open) {
-            foreach ($l in @($tool.Lines)) { [void]$inner.Children.Add((New-HcText ([string][char]0x2022 + '  ' + $l) 13.5 'Text' -Margin @(30, 0, 10, 3))) }
-            [void]$inner.Children.Add((New-HcText '' 4 -Margin @(0, 0, 0, 4)))
+        $lines = @($tool.Lines)
+        $kinds = @($tool.Kinds)
+        $shown = if ($tool.Open) { $lines.Count } else { [Math]::Min(3, $lines.Count) }
+        $below = @()
+        for ($i = 0; $i -lt $shown; $i++) {
+            $m = Get-HcAiMark $(if ($i -lt $kinds.Count) { $kinds[$i] } else { '' })
+            $textBrush = if ($i -lt $kinds.Count -and $kinds[$i] -eq 'finding') { 'TFg' } else { 'TDim' }
+            $below += (New-HcTermResult @((New-HcRun $m[0] $m[1]), (New-HcRun ([string]$lines[$i]) $textBrush)) -First:($i -eq 0))
         }
-        $box.Child = $inner
-        & $put $box
+        if ($lines.Count -gt 3) {
+            $label = if ($tool.Open) { T 'win.ai.foldIn' } else { T 'win.ai.foldOut' ($lines.Count - 3) }
+            $more = New-HcButton (New-HcTermText @((New-HcRun $label 'TDim'))) @{ Do = 'aiTool'; Index = $Index; Tool = $t } 'HcTermOpt'
+            $more.Padding = New-HcThickness @(0, 0, 4, 0)
+            $more.HorizontalAlignment = 'Left'
+            $below += (New-HcTermResult $more)
+        }
+        $head = if ($tool.Code) { @((New-HcRun ((T 'win.ai.checkWord') + ' ') 'TFg'), (New-HcRun ([string]$tool.Code) 'TStrong' -Bold), (New-HcRun ('  ' + (T "problem.$($tool.Code)")) 'TDim')) }
+                else { @((New-HcRun ([string]$tool.Title) 'TFg')) }
+        & $put (New-HcTermStep $head 'TOk' $below)
     }
     if ($Item.Busy) {
-        $live = New-HcText ($a.Live + '   0 s') 14.5 'Soft' -Margin @(0, 4, 0, 0)
-        $live.FontStyle = 'Italic'
+        $start = if ($a.LiveStart) { $a.LiveStart } else { Get-Date }
+        $live = New-HcTermText @() -Margin @(0, 0, 0, 8)
+        $live.SetResourceReference([Windows.Controls.TextBlock]::ForegroundProperty, 'THi')
+        $live.Text = Format-HcAiSpinner $a.Live $start
         $a.LiveBlock = $live
         & $put $live
-        $row
+        $body
         return
     }
-    if ($Item.Error) { & $put (New-HcText $Item.Error 15 'Warn' -Bold) }
-    if ($Item.Text) { & $put (New-HcAiText $Item.Text) }
-    foreach ($l in @($Item.Lines | Where-Object { $_ })) { & $put (New-HcAiText ([string][char]0x2022 + '  ' + $l) 15 -Margin @(0, 0, 0, 4)) }
+    if ($Item.Error) { & $put (New-HcTermStep @((New-HcRun ([string]$Item.Error) 'TBad')) 'TBad') }
+    if ($Item.Text) { & $put (New-HcTermStep @((New-HcRun ([string]$Item.Text) 'TFg')) 'TFg' -Margin @(0, 0, 0, 6)) }
+    $lineList = @($Item.Lines | Where-Object { $_ })
+    for ($i = 0; $i -lt $lineList.Count; $i++) { & $put (New-HcTermResult @((New-HcRun ([string]$lineList[$i]) 'TFg')) -First:($i -eq 0)) }
     # Without internet: the nearest problems, straight into Problemen.
     foreach ($code in @($Item.Codes | Where-Object { $_ })) {
-        $b = New-HcButton ($code + '   ' + (T "problem.$code")) @{ Do = 'problem'; Code = $code }
-        $b.HorizontalAlignment = 'Left'
-        & $put $b
+        $b = New-HcTermAction ($code + '   ' + (T "problem.$code")) @{ Do = 'problem'; Code = $code }
+        & $put (New-HcTermResult $b)
     }
 
     if ($Item.Question) {
-        & $put (New-HcAiText $Item.Question -Bold)
-        foreach ($o in @($Item.Options)) {
-            $b = New-HcButton $o @{ Do = 'aiOption'; Text = $o }
-            $b.HorizontalAlignment = 'Stretch'
-            $b.IsEnabled = -not $Item.Answered -and -not $a.Busy
-            & $put $b
-        }
-        if (-not $Item.Answered) { & $put (New-HcText (T 'win.ai.orType') 13 'Soft') }
+        $opts = @($Item.Options | ForEach-Object { @{ Text = [string]$_; Tag = @{ Do = 'aiOption'; Text = [string]$_ } } })
+        $hint = if ($Item.Answered) { $null } else { (T 'win.ai.askHint' $opts.Count) + '   ' + (T 'win.ai.orType') }
+        & $put (New-HcAiAskBox ([string]$Item.Question) $null $opts "q$Index" $hint (-not $Item.Answered -and -not $a.Busy))
     }
 
     $answer = $Item.Answer
     if ($answer) {
         if ($Item.Big) {
+            # /klant: big plain words for the client, the one place without monospace.
             $big = New-Object Windows.Controls.Border
             $big.BorderThickness = New-HcThickness @(2, 2, 2, 2)
             $big.CornerRadius = New-Object Windows.CornerRadius(12)
@@ -19870,53 +21213,159 @@ function New-HcAiReply {
             $big.Child = New-HcText ([string]$answer.summary) 26 'Text' -Bold -Margin @(0, 0, 0, 0)
             & $put $big
         } else {
-            & $put (New-HcAiText ([string]$answer.summary))
-            if ($answer.confidence) { & $put (New-HcText (T ('ai.confidence.' + $answer.confidence)) 13 'Soft') }
+            & $put (New-HcTermStep @((New-HcRun ([string]$answer.summary) 'TFg')) 'TFg' -Margin @(0, 0, 0, 4))
+            if ($answer.confidence) { & $put (New-HcTermText @((New-HcRun (T ('ai.confidence.' + $answer.confidence)) 'TDim')) -Margin @(22, 0, 0, 12)) }
         }
     }
-    foreach ($p in @($Item.Problems | Where-Object { $_ })) {
-        $card = New-Object Windows.Controls.Border
-        $card.CornerRadius = New-Object Windows.CornerRadius(12)
-        $card.BorderThickness = New-HcThickness @(1, 1, 1, 1)
-        $card.Padding = New-HcThickness @(14, 8, 8, 0)
-        $card.Margin = New-HcThickness @(0, 4, 0, 6)
-        $card.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'Panel')
-        $card.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'Line')
-        $dock = New-Object Windows.Controls.DockPanel
-        $go = New-HcButton (T 'win.ai.look') @{ Do = 'aiFixes'; Code = $p.Code; FixIds = @($p.FixIds); All = [bool]$p.All } 'HcPrimary'
-        [Windows.Controls.DockPanel]::SetDock($go, 'Right')
-        [void]$dock.Children.Add($go)
+    $problemList = @($Item.Problems | Where-Object { $_ })
+    for ($pi = 0; $pi -lt $problemList.Count; $pi++) {
+        $p = $problemList[$pi]
         $n = @($p.FixIds).Count
         $what = if ($n -eq 1) { T 'win.ai.fixesOne' } elseif ($n -gt 1) { T 'win.ai.fixesMany' $n } else { T 'win.ai.noFixes' }
-        [void]$dock.Children.Add((New-HcText ($p.Code + '   ' + (T "problem.$($p.Code)") + '  ' + [char]0x00B7 + '  ' + $what) 14.5 'Text' -Bold -Margin @(0, 7, 8, 8)))
-        $card.Child = $dock
-        & $put $card
+        $look = New-HcTermAction (T 'win.ai.viewInProblems') @{ Do = 'aiFixes'; Code = $p.Code; FixIds = @($p.FixIds); All = [bool]$p.All }
+        $head = @((New-HcRun ((T 'win.ai.checkWord') + ' ') 'TFg'), (New-HcRun ([string]$p.Code) 'TStrong' -Bold), (New-HcRun ('  ' + (T "problem.$($p.Code)") + '  ' + [char]0x00B7 + '  ' + $what) 'TDim'))
+        & $put (New-HcTermStep $head 'THi' @((New-HcTermResult $look -First)) -Margin @(0, 0, 0, 8))
+        # a1: the fixes, asked right here, one at a time, like a permission prompt.
+        $fixes = @($p.Fixes | Where-Object { $_ })
+        $asking = Get-HcAiAskFix $fixes
+        for ($fi = 0; $fi -lt $fixes.Count; $fi++) {
+            $f = $fixes[$fi]
+            $fixRow = New-HcAiFixRow $f @{ Index = $Index; P = $pi; F = $fi } ($f -eq $asking)
+            if ($fixRow) { & $put $fixRow }
+        }
     }
     if ($answer -and -not $Item.Big) {
         $steps = @($answer.steps | Where-Object { $_ })
         if ($steps.Count) {
-            & $put (New-HcAiText (T 'win.ai.selfDo') -Margin @(0, 6, 0, 4))
-            for ($s = 0; $s -lt $steps.Count; $s++) { & $put (New-HcAiText ("$($s + 1).  " + [string]$steps[$s]) 15.5 -Margin @(8, 0, 0, 4)) }
+            & $put (New-HcTermText @((New-HcRun (T 'win.ai.selfDo') 'TDim')) -Margin @(0, 2, 0, 2))
+            for ($s = 0; $s -lt $steps.Count; $s++) { & $put (New-HcTermText @((New-HcRun ("  $($s + 1). " + [string]$steps[$s]) 'TFg')) -Margin @(0, 0, 0, 2)) }
         }
-        if ($Item.Noted) { & $put (New-HcText ([string][char]0x2713 + '  ' + (T 'win.ai.noted')) 13 'Soft' -Margin @(0, 6, 0, 0)) }
+        if ($Item.Noted -or $a.Keep) {
+            $parts = @()
+            if ($Item.Noted) { $parts += (T 'win.ai.noted') }
+            if ($a.Keep) { $parts += (T 'win.ai.kept') }
+            & $put (New-HcTermText @((New-HcRun ([string][char]0x2713 + ' ' + ($parts -join (' ' + [char]0x00B7 + ' '))) 'TDim')) 12.5 -Margin @(0, 8, 0, 0))
+        }
         $follow = @($answer.follow_ups | Where-Object { $_ })
         if ($IsLast -and $follow.Count) {
             $wrap = New-Object Windows.Controls.WrapPanel
-            $wrap.Margin = New-HcThickness @(0, 8, 0, 0)
-            foreach ($f in $follow) { [void]$wrap.Children.Add((New-HcChip ([string]$f) @{ Do = 'aiSend'; Text = [string]$f })) }
+            $wrap.Margin = New-HcThickness @(0, 10, 0, 0)
+            foreach ($fu in $follow) {
+                $chip = New-HcButton ([string]$fu) @{ Do = 'aiSend'; Text = [string]$fu } 'HcTermPill'
+                $chip.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TFg')
+                $chip.FontWeight = [Windows.FontWeights]::Normal
+                [void]$wrap.Children.Add($chip)
+            }
             & $put $wrap
         }
     }
     if ($IsLast -and -not $Item.Direct -and ($answer -or $Item.Error -or $Item.Question)) {
         $again = New-HcButton (T 'win.ai.retry') @{ Do = 'aiRetry' } 'HcQuiet'
+        $again.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TDim')
         $again.HorizontalAlignment = 'Left'
+        $again.Margin = New-HcThickness @(16, 6, 0, 0)
         & $put $again
     }
-    $row
+    $body
+}
+
+# One fix in the chat (a1): the Ja / Nee box while it is its turn, then what
+# happened: busy, done with the proof and Terugdraaien, undone, not done, or
+# "needs administrator rights" with the way to Problemen. Nothing for a fix
+# whose turn has not come yet.
+function New-HcAiFixRow {
+    param([hashtable]$Fix, [hashtable]$Tag, [bool]$Asking)
+    $w = $script:HcWin
+    $busy = (Test-HcBusy) -or $w.Ai.Busy
+    switch ($Fix.State) {
+        'ask' {
+            if (-not $Asking) { return $null }
+            $opts = @(@{ Text = (T 'win.yes'); Tag = (@{ Do = 'aiFixYes' } + $Tag) }, @{ Text = (T 'win.no'); Tag = (@{ Do = 'aiFixNo' } + $Tag) })
+            $note = T ('fix.note.' + $script:Fixes[$Fix.FixId].Note)
+            $hint = (T 'win.ai.askHint' 2) + '   ' + $note
+            # Greyed while the code is asked: Ja could not run then anyway (review 4 Dec).
+            return (New-HcAiAskBox (T 'win.ai.fixAskTitle') $Fix.Label $opts "f$($Tag.Index)-$($Tag.P)-$($Tag.F)" $hint (-not $busy -and $w.Ai.Stage -ne 'code'))
+        }
+        'running'  { return (New-HcTermStep @((New-HcRun (T 'win.ai.fixBusy' $Fix.Label) 'TFg')) 'THi') }
+        'checking' { return (New-HcTermStep @((New-HcRun (T 'win.ai.fixChecking' $Fix.Label) 'TFg')) 'THi') }
+        'undoing'  { return (New-HcTermStep @((New-HcRun (T 'win.ai.fixUndoing' $Fix.Label) 'TFg')) 'THi') }
+        'no'       { return (New-HcTermStep @((New-HcRun (T 'win.ai.fixNo' $Fix.Label) 'TDim')) 'TDim' @((New-HcTermResult @((New-HcRun (T 'win.ai.nothingChanged') 'TDim')) -First))) }
+        'undone'   { return (New-HcTermStep @((New-HcRun (T 'undo.done' $Fix.Label) 'TDim')) 'TDim') }
+        'dry'      { return (New-HcTermStep @((New-HcRun (T 'fix.dryRun') 'TDim')) 'TDim') }
+        'failed'   { return (New-HcTermStep @((New-HcRun ([string]$Fix.Error) 'TBad')) 'TBad') }
+        'admin' {
+            $open = New-HcTermAction (T 'win.ai.fixAdminOpen') @{ Do = 'aiFixAdmin'; Index = $Tag.Index; P = $Tag.P }
+            return (New-HcTermStep @((New-HcRun (T 'win.ai.fixAdmin' $Fix.Label) 'TFg')) 'THi' @((New-HcTermResult $open -First)))
+        }
+        'done' {
+            $below = @()
+            if ($Fix.Proof) { $below += (New-HcTermResult @((New-HcRun ([string]$Fix.Proof) $(if ($Fix.ProofOk) { 'TOk' } else { 'TWarn' }))) -First) }
+            foreach ($l in @($Fix.Info | Where-Object { $_ })) { $below += (New-HcTermResult @((New-HcRun ([string]$l) 'TDim'))) }
+            if ($Fix.UndoNote) { $below += (New-HcTermResult @((New-HcRun ([string]$Fix.UndoNote) 'TWarn'))) }
+            if ($Fix.Change -and $Fix.Change.State -eq 'active' -and $script:Fixes[$Fix.FixId].Undo) {
+                $u = New-HcTermAction (T 'win.ai.fixUndo') (@{ Do = 'aiFixUndo' } + $Tag)
+                $u.IsEnabled = -not $busy
+                $below += (New-HcTermResult $u)
+            } elseif (-not $script:Fixes[$Fix.FixId].Undo) {
+                $below += (New-HcTermResult @((New-HcRun (T 'win.ai.fixNoUndo') 'TDim')))
+            }
+            return (New-HcTermStep @((New-HcRun ([string]$Fix.Done) 'TStrong' -Bold)) 'TOk' $below)
+        }
+    }
+    $null
+}
+
+# ----- the box at the bottom (Claude Desktop style)
+
+# A pill in the composer: orange edge and a tick when on, quiet when off.
+function Set-HcAiPill {
+    param($Button, [bool]$On, [string]$Text)
+    $Button.Content = if ($On) { [string][char]0x2713 + '  ' + $Text } else { $Text }
+    if ($On) {
+        $Button.SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'TSel')
+        $Button.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty, 'THi')
+        $Button.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TStrong')
+    } else {
+        $Button.Background = [Windows.Media.Brushes]::Transparent
+        $Button.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty, 'TLine')
+        $Button.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TDim')
+    }
+}
+
+# A list that floats above the composer (the "/" commands, the windows, Denken).
+function New-HcAiPop {
+    param([double]$MaxHeight = 320)
+    $b = New-Object Windows.Controls.Border
+    $b.CornerRadius = New-Object Windows.CornerRadius(14)
+    $b.BorderThickness = New-HcThickness @(1, 1, 1, 1)
+    $b.Padding = New-HcThickness @(8, 8, 8, 8)
+    $b.Margin = New-HcThickness @(0, 0, 0, 8)
+    $b.MaxHeight = $MaxHeight
+    $b.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'TPop')
+    $b.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'TLine')
+    $b.Visibility = 'Collapsed'
+    $b
+}
+
+# A row in a floating list: bold name, then a quiet description.
+function New-HcAiPopRow {
+    param([string]$Name, [string]$Text, [hashtable]$Tag, [bool]$Selected)
+    $t = New-Object Windows.Controls.TextBlock
+    $t.TextWrapping = 'Wrap'
+    $t.FontSize = 14.5
+    [void]$t.Inlines.Add((New-HcRun $Name 'TStrong' -Bold))
+    if ($Text) { [void]$t.Inlines.Add((New-HcRun ('    ' + $Text) 'TDim')) }
+    $b = New-HcButton $t $Tag 'HcTermOpt'
+    $b.FontFamily = New-Object Windows.Media.FontFamily('Segoe UI')
+    $b.HorizontalAlignment = 'Stretch'
+    $b.Padding = New-HcThickness @(10, 7, 10, 7)
+    $b.Focusable = $false
+    if ($Selected) { $b.SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'TPopSel') }
+    $b
 }
 
 # The box at the bottom, built once so what is typed and the cursor stay;
-# each update only changes labels, the slash list and the send button.
+# each update only changes labels, the lists and the send button.
 function Update-HcAiDock {
     $w = $script:HcWin
     $a = $w.Ai
@@ -19933,33 +21382,110 @@ function Update-HcAiDock {
     for ($i = 0; $i -lt $items.Count; $i++) {
         $it = $items[$i]
         $kind = if ($it.Code) { 'checks' } else { 'cmds' }
-        if (-not $heads[$kind]) { [void]$ui.Slash.Children.Add((New-HcText (T "win.ai.slash.$kind") 11.5 'Soft' -Bold -Margin @(8, 4, 0, 2))); $heads[$kind] = $true }
-        $b = New-HcButton ($it.Cmd + '    ' + $it.Text) @{ Do = 'aiSlash'; Index = $i } $(if ($i -eq $a.SlashSel) { 'HcPrimary' } else { 'HcQuiet' })
-        $b.HorizontalAlignment = 'Stretch'
-        $b.Margin = New-HcThickness @(0, 0, 0, 2)
-        $b.Focusable = $false
-        [void]$ui.Slash.Children.Add($b)
+        if (-not $heads[$kind]) { [void]$ui.Slash.Children.Add((New-HcText (T "win.ai.slash.$kind") 11.5 'TDim' -Bold -Margin @(10, 4, 0, 2))); $heads[$kind] = $true }
+        [void]$ui.Slash.Children.Add((New-HcAiPopRow $it.Cmd $it.Text @{ Do = 'aiSlash'; Index = $i } ($i -eq $a.SlashSel)))
     }
     # What Housecall already knows.
     $known = @(Get-HcAiKnown $w.Environment)
-    $ui.Known.Content = '+  ' + (T 'win.ai.known' $known.Count)
-    $ui.Known.Style = $w.Window.FindResource($(if ($a.SendKnown -and $known.Count) { 'HcPrimary' } else { 'HcButton' }))
+    Set-HcAiPill $ui.Known ($a.SendKnown -and $known.Count -gt 0) (T 'win.ai.known' $known.Count)
     $ui.KnownBox.Visibility = if ($a.ShowKnown) { 'Visible' } else { 'Collapsed' }
     $ui.KnownList.Children.Clear()
-    if ($known.Count) { foreach ($k in $known) { [void]$ui.KnownList.Children.Add((New-HcText ([string][char]0x2022 + '  ' + $k) 13.5 'Text' -Margin @(0, 0, 0, 3))) } }
-    else { [void]$ui.KnownList.Children.Add((New-HcText (T 'win.ai.knownNone') 13.5 'Soft')) }
+    if ($known.Count) { foreach ($k in $known) { [void]$ui.KnownList.Children.Add((New-HcText ([string][char]0x2022 + '  ' + $k) 13.5 'TFg' -Margin @(0, 0, 0, 3))) } }
+    else { [void]$ui.KnownList.Children.Add((New-HcText (T 'win.ai.knownNone') 13.5 'TDim')) }
     $ui.KnownCheck.IsChecked = [bool]$a.SendKnown
-    $ui.Note.Content = if ($a.ToNote) { T 'win.ai.note' } else { T 'win.ai.noteOff' }
-    $ui.Note.Style = $w.Window.FindResource($(if ($a.ToNote) { 'HcPrimary' } else { 'HcButton' }))
-    $ui.Effort.Content = T "win.ai.effort.$($a.Effort)"
-    foreach ($b in @($ui.Known, $ui.Note, $ui.Effort)) { $b.Padding = New-HcThickness @(11, 4, 11, 4); $b.Margin = New-HcThickness @(0, 0, 6, 0); $b.FontSize = 13 }
+    Set-HcAiPill $ui.Note ([bool]$a.ToNote) $(if ($a.ToNote) { T 'win.ai.note' } else { T 'win.ai.noteOff' })
+    Set-HcAiPill $ui.Keep ([bool]$a.Keep) $(if ($a.Keep) { T 'win.ai.keep' } else { T 'win.ai.keepOff' })
+    # Denken: the choice and its list.
+    $ui.Effort.Content = (T "win.ai.effort.$($a.Effort)") + ' ' + [char]0x2304
+    $ui.EffBox.Visibility = if ($a.ShowEff) { 'Visible' } else { 'Collapsed' }
+    $ui.Eff.Children.Clear()
+    if ($a.ShowEff) {
+        [void]$ui.Eff.Children.Add((New-HcText (T 'win.ai.effortTitle') 12.5 'TDim' -Bold -Margin @(10, 2, 0, 4)))
+        foreach ($e in @('medium', 'high', 'low')) {
+            [void]$ui.Eff.Children.Add((New-HcAiPopRow (T "win.ai.effort.$e") (T "win.ai.effortDesc.$e") @{ Do = 'aiEffortSet'; Value = $e } ($e -eq $a.Effort)))
+        }
+    }
+    # a3: the error window; the "+" is lit while picking.
+    if ($a.ShowPick) { $ui.Plus.SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'TUser') } else { $ui.Plus.Background = [Windows.Media.Brushes]::Transparent }
+    Update-HcAiPickBox
+    # The picture waiting to go along, as a thumbnail in the box.
+    $ui.Thumbs.Children.Clear()
+    $ui.Thumbs.Visibility = if ($a.Picture) { 'Visible' } else { 'Collapsed' }
+    if ($a.Picture) {
+        $card = New-Object Windows.Controls.Border
+        $card.CornerRadius = New-Object Windows.CornerRadius(12)
+        $card.BorderThickness = New-HcThickness @(1, 1, 1, 1)
+        $card.Padding = New-HcThickness @(6, 6, 8, 6)
+        $card.Margin = New-HcThickness @(0, 0, 0, 6)
+        $card.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'TBg')
+        $card.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'TLine')
+        $row = New-Object Windows.Controls.StackPanel
+        $row.Orientation = 'Horizontal'
+        if ($a.Picture.Preview) {
+            $img = New-Object Windows.Controls.Image
+            $img.Source = $a.Picture.Preview
+            $img.Height = 40
+            $img.MaxWidth = 80
+            $img.Stretch = 'Uniform'
+            $img.Margin = New-HcThickness @(0, 0, 10, 0)
+            [void]$row.Children.Add($img)
+        }
+        $label = New-HcText ('[' + (T 'win.ai.pictureTag' (Get-HcAiPictureCount) $a.Picture.Title) + ']') 13 'TFg' -Bold -Margin @(0, 10, 10, 0)
+        [void]$row.Children.Add($label)
+        $x = New-HcButton ([string][char]0x00D7) @{ Do = 'aiPicDrop' } 'HcTermRound'
+        $x.Width = 26; $x.Height = 26; $x.FontSize = 14
+        $x.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TFg')
+        $x.ToolTip = T 'win.ai.pictureDrop'
+        [void]$row.Children.Add($x)
+        $card.Child = $row
+        [void]$ui.Thumbs.Children.Add($card)
+    }
+    # a9: what the AI cost, once it cost anything.
+    $ui.Meter.Text = if ($script:HcAiCost -gt 0 -or $null -ne $script:HcAiMonth) { Format-HcAiCost $script:HcAiCost $script:HcAiMonth } else { '' }
+    $ui.Meter.Visibility = if ($ui.Meter.Text) { 'Visible' } else { 'Collapsed' }
     # Send, or Stop while it works.
     $ui.Send.Content = if ($a.Busy) { [string][char]0x25A0 } else { [string][char]0x2191 }
     $ui.Send.ToolTip = if ($a.Busy) { T 'win.ai.stop' } else { T 'win.ai.send' }
     $ui.Send.Tag = @{ Do = $(if ($a.Busy) { 'aiStop' } else { 'aiSendBox' }) }
-    $ui.Send.IsEnabled = $a.Busy -or [bool]"$($ui.Box.Text)".Trim()
+    $ui.Send.IsEnabled = $a.Busy -or [bool]"$($ui.Box.Text)".Trim() -or [bool]$a.Picture
     $ui.Hint.Text = if ($a.Items.Count) { T 'win.ai.placeholderNext' } else { T 'win.ai.placeholderFirst' }
     $ui.Hint.Visibility = if ("$($ui.Box.Text)") { 'Collapsed' } else { 'Visible' }
+}
+
+# The picker (a3): the list of windows, or the picture of the one picked
+# with "Meesturen" / "Ander venster". Hidden when not picking.
+function Update-HcAiPickBox {
+    $a = $script:HcWin.Ai
+    $ui = $a.Ui
+    $ui.PickBox.Visibility = if ($a.ShowPick) { 'Visible' } else { 'Collapsed' }
+    $ui.Pick.Children.Clear()
+    if (-not $a.ShowPick) { return }
+    $put = { param($e) [void]$ui.Pick.Children.Add($e) }
+    if ($a.Pick) {
+        & $put (New-HcText (T 'win.ai.pickCheck' $a.Pick.Title) 14 'TStrong' -Bold -Margin @(10, 2, 0, 6))
+        if ($a.Pick.Picture.Preview) {
+            $img = New-Object Windows.Controls.Image
+            $img.Source = $a.Pick.Picture.Preview
+            $img.MaxHeight = 240
+            $img.Stretch = 'Uniform'
+            $img.HorizontalAlignment = 'Left'
+            $img.Margin = New-HcThickness @(10, 0, 0, 8)
+            & $put $img
+        }
+        & $put (New-HcText (T 'win.ai.pickPrivacy') 12.5 'TDim' -Margin @(10, 0, 0, 6))
+        & $put (New-HcAiPopRow (T 'win.ai.pickSend') $null @{ Do = 'aiPickSend' } $true)
+        & $put (New-HcAiPopRow (T 'win.ai.pickAgain') $null @{ Do = 'aiPickAgain' } $false)
+        return
+    }
+    & $put (New-HcText (T 'win.ai.pickTitle') 13 'TDim' -Bold -Margin @(10, 2, 0, 4))
+    if ($a.PickNote) { & $put (New-HcText $a.PickNote 13 'TBad' -Margin @(10, 0, 0, 6)) }
+    $list = @($a.PickList)
+    if (-not $list.Count) { & $put (New-HcText (T 'win.ai.pickNone') 13.5 'TDim' -Margin @(10, 0, 0, 4)) }
+    for ($i = 0; $i -lt $list.Count -and $i -lt 12; $i++) {
+        $win = $list[$i]
+        & $put (New-HcAiPopRow ([string]$win.Title) ([string][char]0x00B7 + ' ' + [string]$win.ProcessName) @{ Do = 'aiPickWin'; Index = $i } $false)
+    }
+    & $put (New-HcAiPopRow (T 'win.ai.pickClose') $null @{ Do = 'aiPick' } $false)
 }
 
 function New-HcAiDock {
@@ -19970,14 +21496,8 @@ function New-HcAiDock {
     $root = New-Object Windows.Controls.StackPanel
     $ui = @{ Root = $root }
 
-    $slashBox = New-Object Windows.Controls.Border
-    $slashBox.CornerRadius = New-Object Windows.CornerRadius(14)
-    $slashBox.BorderThickness = New-HcThickness @(1, 1, 1, 1)
-    $slashBox.Padding = New-HcThickness @(6, 6, 6, 6)
-    $slashBox.Margin = New-HcThickness @(0, 0, 0, 6)
-    $slashBox.MaxHeight = 280
-    $slashBox.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'Panel')
-    $slashBox.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'Line')
+    # The floating lists above the composer.
+    $slashBox = New-HcAiPop 300
     $slashScroll = New-Object Windows.Controls.ScrollViewer
     $slashScroll.VerticalScrollBarVisibility = 'Auto'
     $ui.Slash = New-Object Windows.Controls.StackPanel
@@ -19986,13 +21506,8 @@ function New-HcAiDock {
     $ui.SlashBox = $slashBox
     [void]$root.Children.Add($slashBox)
 
-    $knownBox = New-Object Windows.Controls.Border
-    $knownBox.CornerRadius = New-Object Windows.CornerRadius(14)
-    $knownBox.BorderThickness = New-HcThickness @(1, 1, 1, 1)
+    $knownBox = New-HcAiPop 300
     $knownBox.Padding = New-HcThickness @(14, 10, 14, 8)
-    $knownBox.Margin = New-HcThickness @(0, 0, 0, 6)
-    $knownBox.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'Panel')
-    $knownBox.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'Line')
     $knownStack = New-Object Windows.Controls.StackPanel
     $ui.KnownList = New-Object Windows.Controls.StackPanel
     [void]$knownStack.Children.Add($ui.KnownList)
@@ -20000,38 +21515,59 @@ function New-HcAiDock {
     $check.Content = T 'win.ai.knownSend'
     $check.Margin = New-HcThickness @(0, 6, 0, 4)
     $check.Tag = @{ Do = 'aiKnownSend' }
-    $check.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'Text')
+    $check.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TFg')
     $check.Add_Click({ Invoke-HcClick $this })
     $ui.KnownCheck = $check
     [void]$knownStack.Children.Add($check)
-    [void]$knownStack.Children.Add((New-HcText (T 'win.ai.knownNote') 12.5 'Soft' -Margin @(0, 0, 0, 2)))
+    [void]$knownStack.Children.Add((New-HcText (T 'win.ai.knownNote') 12.5 'TDim' -Margin @(0, 0, 0, 2)))
     $knownBox.Child = $knownStack
     $ui.KnownBox = $knownBox
     [void]$root.Children.Add($knownBox)
 
-    # The rounded box: what is typed, then the switches and the send button.
+    $pickBox = New-HcAiPop 440
+    $pickScroll = New-Object Windows.Controls.ScrollViewer
+    $pickScroll.VerticalScrollBarVisibility = 'Auto'
+    $ui.Pick = New-Object Windows.Controls.StackPanel
+    $pickScroll.Content = $ui.Pick
+    $pickBox.Child = $pickScroll
+    $ui.PickBox = $pickBox
+    [void]$root.Children.Add($pickBox)
+
+    $effBox = New-HcAiPop 260
+    $effBox.HorizontalAlignment = 'Right'
+    $effBox.MinWidth = 320
+    $ui.Eff = New-Object Windows.Controls.StackPanel
+    $effBox.Child = $ui.Eff
+    $ui.EffBox = $effBox
+    [void]$root.Children.Add($effBox)
+
+    # The composer: a picture waiting, what is typed, then +, the pills, Denken and send.
     $composer = New-Object Windows.Controls.Border
     $composer.CornerRadius = New-Object Windows.CornerRadius(20)
     $composer.BorderThickness = New-HcThickness @(1, 1, 1, 1)
-    $composer.Padding = New-HcThickness @(16, 12, 10, 10)
-    $composer.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'Panel')
-    $composer.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'Line')
+    $composer.Padding = New-HcThickness @(14, 12, 10, 10)
+    $composer.SetResourceReference([Windows.Controls.Border]::BackgroundProperty, 'TBox')
+    $composer.SetResourceReference([Windows.Controls.Border]::BorderBrushProperty, 'TLine')
     $stack = New-Object Windows.Controls.StackPanel
+    $ui.Thumbs = New-Object Windows.Controls.WrapPanel
+    [void]$stack.Children.Add($ui.Thumbs)
     $grid = New-Object Windows.Controls.Grid
-    $hint = New-HcText '' 16 'Soft' -Margin @(2, 1, 0, 0)
+    $hint = New-HcText '' 16 'TDim' -Margin @(4, 1, 0, 0)
     $hint.IsHitTestVisible = $false
     $ui.Hint = $hint
     $box = New-Object Windows.Controls.TextBox
     $box.FontSize = 16
+    $box.FontFamily = New-Object Windows.Media.FontFamily('Segoe UI')
     $box.TextWrapping = 'Wrap'
     $box.AcceptsReturn = $true
     $box.MinHeight = 28
     $box.MaxHeight = 160
+    $box.Padding = New-HcThickness @(2, 0, 2, 0)
     $box.VerticalScrollBarVisibility = 'Auto'
     $box.BorderThickness = New-HcThickness @(0, 0, 0, 0)
     $box.Background = [Windows.Media.Brushes]::Transparent
-    $box.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'Text')
-    $box.SetResourceReference([Windows.Controls.TextBox]::CaretBrushProperty, 'Text')
+    $box.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TStrong')
+    $box.SetResourceReference([Windows.Controls.TextBox]::CaretBrushProperty, 'TStrong')
     $box.Add_TextChanged({ $script:HcWin.Ai.SlashSel = 0; Update-HcAiDock })
     $box.Add_PreviewKeyDown({ Invoke-HcAiKey $_ })
     $ui.Box = $box
@@ -20040,29 +21576,44 @@ function New-HcAiDock {
     [void]$stack.Children.Add($grid)
 
     $tools = New-Object Windows.Controls.DockPanel
-    $tools.Margin = New-HcThickness @(0, 8, 0, 0)
-    $send = New-HcButton ([string][char]0x2191) @{ Do = 'aiSendBox' } 'HcPrimary'
-    $send.Width = 40
-    $send.Height = 38
-    $send.Margin = New-HcThickness @(0, 0, 0, 0)
-    $send.Padding = New-HcThickness @(0, 0, 0, 0)
-    $send.FontSize = 18
-    $send.HorizontalContentAlignment = 'Center'
+    $tools.Margin = New-HcThickness @(0, 10, 0, 0)
+    $send = New-HcButton ([string][char]0x2191) @{ Do = 'aiSendBox' } 'HcTermRound'
+    $send.SetResourceReference([Windows.Controls.Control]::BackgroundProperty, 'TSend')
+    $send.SetResourceReference([Windows.Controls.Control]::BorderBrushProperty, 'TSend')
+    $send.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TSendText')
+    $send.FontWeight = [Windows.FontWeights]::Bold
     [Windows.Controls.DockPanel]::SetDock($send, 'Right')
     $ui.Send = $send
     [void]$tools.Children.Add($send)
+    $ui.Effort = New-HcButton '' @{ Do = 'aiEffOpen' } 'HcTermPill'
+    $ui.Effort.BorderBrush = [Windows.Media.Brushes]::Transparent
+    $ui.Effort.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TFg')
+    $ui.Effort.Margin = New-HcThickness @(0, 0, 8, 0)
+    [Windows.Controls.DockPanel]::SetDock($ui.Effort, 'Right')
+    [void]$tools.Children.Add($ui.Effort)
     $pills = New-Object Windows.Controls.WrapPanel
     $pills.VerticalAlignment = 'Center'
-    $ui.Known = New-HcButton '' @{ Do = 'aiKnown' }
-    $ui.Note = New-HcButton '' @{ Do = 'aiNote' }
-    $ui.Effort = New-HcButton '' @{ Do = 'aiEffort' }
-    foreach ($b in @($ui.Known, $ui.Note, $ui.Effort)) { [void]$pills.Children.Add($b) }
+    $ui.Plus = New-HcButton '+' @{ Do = 'aiPick' } 'HcTermRound'
+    $ui.Plus.Width = 34; $ui.Plus.Height = 34; $ui.Plus.FontSize = 20
+    $ui.Plus.FontWeight = [Windows.FontWeights]::Normal
+    $ui.Plus.Margin = New-HcThickness @(0, 0, 8, 4)
+    $ui.Plus.SetResourceReference([Windows.Controls.Control]::ForegroundProperty, 'TFg')
+    $ui.Plus.ToolTip = T 'win.ai.pickAdd'
+    $ui.Known = New-HcButton '' @{ Do = 'aiKnown' } 'HcTermPill'
+    $ui.Note = New-HcButton '' @{ Do = 'aiNote' } 'HcTermPill'
+    $ui.Keep = New-HcButton '' @{ Do = 'aiKeep' } 'HcTermPill'
+    foreach ($b in @($ui.Plus, $ui.Known, $ui.Note, $ui.Keep)) { [void]$pills.Children.Add($b) }
     [void]$tools.Children.Add($pills)
     [void]$stack.Children.Add($tools)
     $composer.Child = $stack
     [void]$root.Children.Add($composer)
-    [void]$root.Children.Add((New-HcText (T 'win.ai.fine') 12.5 'Soft' -Margin @(0, 6, 0, 0)))
-    $root.Children[$root.Children.Count - 1].HorizontalAlignment = 'Center'
+
+    $fine = New-HcText (T 'win.ai.fine') 12.5 'TDim' -Margin @(0, 8, 0, 0)
+    $fine.HorizontalAlignment = 'Center'
+    [void]$root.Children.Add($fine)
+    $ui.Meter = New-HcText '' 12.5 'TDim' -Margin @(0, 2, 0, 0)
+    $ui.Meter.HorizontalAlignment = 'Center'
+    [void]$root.Children.Add($ui.Meter)
     [void]$dock.Children.Add($root)
     $a.Ui = $ui
 }
@@ -20081,6 +21632,7 @@ function Invoke-HcAiKey {
             { $_ -in @('Return', 'Tab') } { $E.Handled = $true; Invoke-HcAiCommand $a.Slash[$a.SlashSel]; return }
         }
     }
+    if ($E.Key -eq 'Back' -and -not $a.Ui.Box.Text -and $a.Picture) { $E.Handled = $true; $a.Picture = $null; Update-HcAiDock; return }
     if ($E.Key -eq 'Return' -and -not $shift) {
         $E.Handled = $true
         Send-HcAiBox
@@ -20091,6 +21643,8 @@ function Invoke-HcAiKey {
 function Send-HcAiBox {
     $a = $script:HcWin.Ai
     $text = "$($a.Ui.Box.Text)".Trim()
+    # Only a picture (a3): it goes with a standard question.
+    if (-not $text -and $a.Picture) { $text = T 'win.ai.pictureAsk' }
     if (-not $text) { return }
     $exact = @(Get-HcAiSlashItems $text | Where-Object { $_.Cmd -eq $text.ToLowerInvariant() })
     if ($exact.Count) { Invoke-HcAiCommand $exact[0]; return }
@@ -20117,15 +21671,42 @@ function Invoke-HcAiClick {
         'aiKnownSend' { $a.SendKnown = [bool]$a.Ui.KnownCheck.IsChecked; Update-HcAiDock }
         'aiNote'    { $a.ToNote = -not $a.ToNote; Update-HcAiDock }
         'aiEffort'  { $a.Effort = switch ($a.Effort) { 'medium' { 'high' } 'high' { 'low' } default { 'medium' } }; Update-HcAiDock }
+        'aiKeep'    { Switch-HcAiKeep }
+        'aiFixYes'  { Start-HcAiFix $Tag }
+        'aiFixNo'   {
+            $found = Get-HcAiFix $Tag
+            if ($found -and $found.Fix.State -eq 'ask') {
+                $found.Fix.State = 'no'
+                Add-HcAiExtra "Shamil said no to the fix '$($found.Fix.Label)' ($($found.Fix.FixId))."
+                Update-HcAiPanel
+            }
+        }
+        'aiFixUndo' { Start-HcAiUndo $Tag }
+        'aiFixAdmin' {
+            # Needs administrator rights: Problemen, with the fixes the AI chose.
+            $p = @($a.Items[$Tag.Index].Problems)[$Tag.P]
+            if ($p) { Open-HcAiFixes $p.Code @($p.FixIds) }
+        }
+        'aiPick'      { $a.ShowEff = $false; Open-HcAiPick }
+        'aiPicDrop'   { $a.Picture = $null; Update-HcAiDock }
+        'aiEffOpen'   { $a.ShowEff = -not $a.ShowEff; if ($a.ShowEff -and $a.ShowPick) { Close-HcAiPick } else { Update-HcAiDock } }
+        'aiEffortSet' { $a.Effort = [string]$Tag.Value; $a.ShowEff = $false; Update-HcAiDock }
+        'aiPickWin'   { Invoke-HcAiPickWindow $Tag.Index }
+        'aiPickSend'  { Confirm-HcAiPick }
+        'aiPickAgain' { $a.Pick = $null; try { $a.PickList = @(Get-HcCaptureWindows) } catch { $a.PickList = @() }; Update-HcAiDock }
         'aiEdit'    {
             # The message back in the box; sending replaces it and all after it.
             $a.Editing = $Tag.Index
+            $me = $a.Items[$Tag.Index]
+            # Its picture goes along again, unless Shamil picks another.
+            if (@($me.Images).Count) { $a.Picture = @{ Block = @($me.Images)[0]; Title = $me.Picture } }
             $a.Ui.Box.Text = $a.Items[$Tag.Index].Text
             $a.Ui.Box.CaretIndex = $a.Ui.Box.Text.Length
             [void]$a.Ui.Box.Focus()
         }
         'aiRetry'   {
             # The last message again, from the conversation as it was before it.
+            $a.ChoiceKey = $null; $a.FocusedChoiceKey = $null; $a.ChoiceSel = 0
             for ($i = $a.Items.Count - 1; $i -ge 0; $i--) {
                 $me = $a.Items[$i]
                 if ($me.Kind -ne 'me' -or -not $me.Payload) { continue }
@@ -20133,7 +21714,7 @@ function Invoke-HcAiClick {
                 while ($a.Items.Count -gt $i + 1) { $a.Items.RemoveAt($a.Items.Count - 1) }
                 $item = @{ Kind = 'ai'; Tools = @(); Busy = $true; Big = ($me.Text -eq '/klant') }
                 [void]$a.Items.Add($item)
-                Start-HcAiJob $me.Payload $item
+                Start-HcAiJob $me.Payload $item @($me.Images)
                 break
             }
         }
@@ -20171,6 +21752,12 @@ $script:AiMaxRounds = 10
 # email address the AI passes along.
 function Get-HcAiCheck {
     param([string]$Code, [string]$Value)
+    # A phone check (area M) only with a phone chosen in the phone tab (4 Dec);
+    # M8 connects a device and is never the AI's to run.
+    if ($Code -like 'M*') {
+        if ($Code -eq 'M8' -or -not $script:HcAiPhone) { return $null }
+        $script:HcPhonePrefer = $script:HcAiPhone
+    }
     switch ($Code) {
         'A3'    { return New-HcSiteCheck (ConvertTo-HcHostName $Value) }
         'A4'    { return New-HcMailCheck (ConvertTo-HcMailDomain $Value) }
@@ -20222,13 +21809,50 @@ function Get-HcAiKnown {
     $lines
 }
 
-# The first message: the language, the problem, and what is already known.
+# The first message: the language, the problem, what is already known, the
+# AI's answers at earlier visits (4 Dec) and whether a phone is connected.
 function New-HcAiFirstText {
-    param([string]$Problem, [string[]]$Known = @(), [string]$Lang = $script:Lang)
+    param([string]$Problem, [string[]]$Known = @(), [string]$Lang = $script:Lang, [string[]]$Earlier = @(), [string]$Phone)
     $t = "[$Lang]`n$Problem"
     $known = @($Known | Where-Object { $_ })
     if ($known.Count) { $t += "`n`nWhat Housecall already found on this PC during this visit:`n- " + ($known -join "`n- ") }
+    $earlier = @($Earlier | Where-Object { $_ })
+    if ($earlier.Count) { $t += "`n`nYour answers at earlier visits to this PC (newest first):`n- " + ($earlier -join "`n- ") }
+    if ($Phone) { $t += "`n`nA phone or tablet is connected to this PC: $Phone. The M checks read that device." }
     $t
+}
+
+# One kept chat as a line for the AI or the window: when, the question, the answer.
+# -NoQuestion: for the AI, which gets only its own earlier answer and the
+# code, since the typed question may hold a name (4 Dec, Hawk).
+function Format-HcAiChatLine {
+    param($Chat, [string]$When, [switch]$NoQuestion)
+    $line = if ($When) { "$When`: " } else { '' }
+    if (-not $NoQuestion) { $line += '"' + [string]$Chat.q + '" -> ' }
+    if ($Chat.code -and $Chat.code -ne 'none') { $line += "($($Chat.code)) " }
+    $line + [string]$Chat.a
+}
+
+# Text cut to a length without splitting a two-part character (an emoji),
+# which the database would refuse.
+function Get-HcCutText {
+    param([string]$Text, [int]$Max)
+    if ($Text.Length -le $Max) { return $Text }
+    $n = $Max - 3
+    if ([char]::IsHighSurrogate($Text[$n - 1])) { $n-- }
+    $Text.Substring(0, $n) + '...'
+}
+
+# The kept record of one conversation (a8): the first question as typed and
+# the last answer, cut to what the relay accepts.
+function New-HcAiChatRecord {
+    param([string]$Question, $Answer)
+    $q = Get-HcCutText "$Question".Trim() 300
+    $s = Get-HcCutText "$($Answer.summary)".Trim() 800
+    $code = [string]$Answer.problem_code
+    # Case-sensitive, like the relay's own check (-notmatch would let "c1" through).
+    if ($code -cnotmatch '^([A-GM]\d|none)$') { $code = 'none' }
+    @{ q = $q; a = $s; code = $code }
 }
 
 # A conversation between turns: the history as the API returned it, the
@@ -20250,7 +21874,7 @@ function New-HcAiConvo {
     $AiMaxChecks checks in a whole conversation.
 #>
 function Invoke-HcAiTurn {
-    param([hashtable]$Convo, [string]$Text, [string]$Effort = 'medium')
+    param([hashtable]$Convo, [string]$Text, [string]$Effort = 'medium', [object[]]$Images = @())
     if (-not $Convo) { $Convo = New-HcAiConvo }
     $history = New-Object System.Collections.ArrayList
     foreach ($h in @($Convo.History)) { if ($h) { [void]$history.Add($h) } }
@@ -20261,13 +21885,16 @@ function Invoke-HcAiTurn {
         if ($p.Kind -eq 'ask' -and $Text) { $content += @{ type = 'tool_result'; tool_use_id = $p.Id; content = $Text }; $Text = '' }
         else { $content += @{ type = 'tool_result'; tool_use_id = $p.Id; content = 'Shown to Shamil and the client.' } }
     }
+    # A picture of a window (a3) goes before the words about it.
+    foreach ($img in @($Images | Where-Object { $_ })) { $content += $img }
     if ($Text) { $content += @{ type = 'text'; text = $Text } }
     [void]$history.Add(@{ role = 'user'; content_json = (ConvertTo-HcContentJson $content) })
 
     # Inputs: the site or email address the AI passed with A3 or A4, so the
-    # window can check the same one again after a fix.
+    # window can check the same one again after a fix. Cost: what this turn's
+    # rounds cost in dollars; Month: the month so far (the credit meter, a9).
     $state = [pscustomobject]@{ Answer = $null; Question = $null; Text = $null; Ran = @(); Reports = @{}; Checks = @{}; Inputs = @{}
-                                Error = $null; Refused = $false; Convo = $Convo }
+                                Error = $null; Refused = $false; Convo = $Convo; Cost = [double]0; Month = $null }
     $checksRun = [int]$Convo.ChecksRun
     $cache = @{}
     foreach ($k in @($Convo.Cache.Keys)) { $cache[$k] = $Convo.Cache[$k] }
@@ -20275,6 +21902,8 @@ function Invoke-HcAiTurn {
         Write-Dim (T 'ai.thinking')
         $r = Invoke-HcRelay @{ action = 'chat'; token = $script:HcToken; messages = @($history); effort = $Effort }
         if (-not $r.Ok) { $state.Error = $r.Error; return $state }
+        if ($null -ne $r.Data.cost_usd) { $state.Cost += [double]$r.Data.cost_usd }
+        if ($null -ne $r.Data.month_usd) { $state.Month = [double]$r.Data.month_usd }
         [void]$history.Add(@{ role = 'assistant'; content_json = [string]$r.Data.content_json })
         if ($r.Data.stop_reason -eq 'refusal') { $state.Refused = $true; return $state }
 
