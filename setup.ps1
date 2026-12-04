@@ -42,7 +42,7 @@ $ErrorActionPreference = 'Stop'
 # Which build this is: build.ps1 puts a fingerprint of the code here, and
 # writes the same one to version.txt. A copy run from a USB stick compares
 # the two and says when it is out of date. 'dev' = straight from src\.
-$HcBuild = '0c73e7b727bc'
+$HcBuild = 'a191ae058ceb'
 
 <#
     All of Housecall's code is kept as text in $HcSource and run from there.
@@ -14883,10 +14883,10 @@ function New-HcWindowXaml {
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="{x:Type Thumb}">
-            <Border x:Name="Bar" CornerRadius="4" Background="{DynamicResource Line}"/>
+            <Border x:Name="Bar" CornerRadius="4" Background="{DynamicResource Soft}" Opacity="0.55"/>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bar" Property="Background" Value="{DynamicResource Soft}"/></Trigger>
-              <Trigger Property="IsDragging" Value="True"><Setter TargetName="Bar" Property="Background" Value="{DynamicResource Hi}"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bar" Property="Opacity" Value="1"/></Trigger>
+              <Trigger Property="IsDragging" Value="True"><Setter TargetName="Bar" Property="Background" Value="{DynamicResource Hi}"/><Setter TargetName="Bar" Property="Opacity" Value="1"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
@@ -14903,7 +14903,7 @@ function New-HcWindowXaml {
               <Track x:Name="PART_Track" IsDirectionReversed="True">
                 <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource HcScrollPage}" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
                 <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource HcScrollPage}" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
-                <Track.Thumb><Thumb Style="{StaticResource HcScrollThumb}" MinHeight="28"/></Track.Thumb>
+                <Track.Thumb><Thumb Style="{StaticResource HcScrollThumb}"/></Track.Thumb>
               </Track>
             </Border>
           </ControlTemplate>
@@ -14913,6 +14913,7 @@ function New-HcWindowXaml {
         <Trigger Property="Orientation" Value="Horizontal">
           <Setter Property="Width" Value="Auto"/>
           <Setter Property="MinWidth" Value="0"/>
+          <Setter Property="MinHeight" Value="0"/>
           <Setter Property="Height" Value="12"/>
           <Setter Property="Template">
             <Setter.Value>
@@ -14921,7 +14922,7 @@ function New-HcWindowXaml {
                   <Track x:Name="PART_Track">
                     <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource HcScrollPage}" Command="ScrollBar.PageLeftCommand"/></Track.DecreaseRepeatButton>
                     <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource HcScrollPage}" Command="ScrollBar.PageRightCommand"/></Track.IncreaseRepeatButton>
-                    <Track.Thumb><Thumb Style="{StaticResource HcScrollThumb}" MinWidth="28"/></Track.Thumb>
+                    <Track.Thumb><Thumb Style="{StaticResource HcScrollThumb}"/></Track.Thumb>
                   </Track>
                 </Border>
               </ControlTemplate>
@@ -16452,11 +16453,17 @@ function Show-HcWindow {
     $search.Add_TextChanged({ try { Update-HcGroups } catch { } })
     # The problem cards fill the column: drawn again when its width changes
     # (a resized window, a scrollbar coming or going), only if a card's width does.
+    # Only the wraps' card width changes, no rebuild of the cards: dragging the
+    # window's edge stays smooth on an old laptop (review 4 Dec: 199 ms a step).
     $window.FindName('GroupsScroll').Add_ScrollChanged({
         try {
             if ($_.ViewportWidthChange -eq 0) { return }
-            $cw = Get-HcCardWidth 20
-            if ($cw -ne $script:HcWin.CardWidth) { $script:HcWin.CardWidth = $cw; Update-HcGroups }
+            $key = "$(Get-HcCardWidth 0)|$(Get-HcCardWidth 20)"
+            if ($key -eq $script:HcWin.CardWidth) { return }
+            $script:HcWin.CardWidth = $key
+            foreach ($child in $script:HcWin.Window.FindName('GroupsPanel').Children) {
+                if ($child -is [Windows.Controls.WrapPanel]) { $child.ItemWidth = Get-HcCardWidth $child.Margin.Left }
+            }
         } catch { }
     })
     $search.Add_KeyDown({
@@ -21560,6 +21567,9 @@ function New-HcAiDock {
     $box.FontFamily = New-Object Windows.Media.FontFamily('Segoe UI')
     $box.TextWrapping = 'Wrap'
     $box.AcceptsReturn = $true
+    # The relay takes 20,000 characters per text; a long pasted log stops here
+    # instead of failing at the relay (review 4 Dec).
+    $box.MaxLength = 15000
     $box.MinHeight = 28
     $box.MaxHeight = 160
     $box.Padding = New-HcThickness @(2, 0, 2, 0)
